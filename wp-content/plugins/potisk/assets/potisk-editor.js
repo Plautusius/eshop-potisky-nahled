@@ -13,6 +13,7 @@
   const TU = global.PotiskTextUI;
   const CT = P.text || null; // nastavení textu na hrnku
   const PS = P.sablona || {};
+  const BEZ_TEXTU = PS.text_povolen === false; // šablona bez textu (plochý výrobek, hrnek s vypnutým textem): jen fotka + poznámka pro dílnu
   const PLOCHA = PS.druh === 'plocha'; // jedna fotka na celou plochu, bez textu, s volitelnou poznámkou pro dílnu
   const MAX_KS = P.maxKs > 0 ? P.maxKs : 20;
   const UP = P.uprava || null; // nastavení placené úpravy (ceny jen ze serveru)
@@ -118,7 +119,7 @@
       stav.dilna = !!data.dilna;
       stav.prava = PRE ? PRE.rezim === 'upravit' : !!data.prava; // kopii je potřeba potvrdit znovu
       stav.mnozstvi = Math.min(MAX_KS, Math.max(1, parseInt(data.mnozstvi, 10) || 1));
-      if (PLOCHA && typeof data.poznamka === 'string') stav.poznamka = data.poznamka.slice(0, P.poznamkaMax || 500);
+      if (BEZ_TEXTU && typeof data.poznamka === 'string') stav.poznamka = data.poznamka.slice(0, P.poznamkaMax || 500);
       if (VELIKOSTI.length && typeof data.velikost === 'string' && VELIKOSTI.indexOf(data.velikost) >= 0) stav.velikost = data.velikost;
       if (data.uprava && typeof data.uprava.prani === 'string' && povolenaUprava(data.uprava.typ)) {
         stav.uprava = { typ: data.uprava.typ, prani: data.uprava.prani.slice(0, UP.max_prani || 1000) };
@@ -257,7 +258,7 @@
 
   function krokFotky() {
     const sek = h('section', { class: 'potisk-krok' },
-      h('h2', { class: 'potisk-nadpis', text: cisloKroku(2) + (PLOCHA ? 'Nahrajte fotku' : 'Nahrajte fotku nebo napište text') })
+      h('h2', { class: 'potisk-nadpis', text: cisloKroku(2) + (BEZ_TEXTU ? 'Nahrajte fotku' : 'Nahrajte fotku nebo napište text') })
     );
     sloty().forEach(function (s) {
       sek.appendChild(s.zdroj ? kopieSlotu(s) : slotNahrani(s));
@@ -271,7 +272,7 @@
     const sek = h('div', { class: 'potisk-slot potisk-slot--kopie' }, h('h3', { class: 'potisk-slot-nazev', text: s.nazev }));
     const mamText = PT.maText(zdroj.text);
     if (!zdroj.upload && !mamText) {
-      sek.appendChild(h('p', { class: 'potisk-napoveda', text: 'Tato strana bude stejná jako strana ' + s.zdroj + '. Nahrajte nejdřív fotku nebo napište text výše.' }));
+      sek.appendChild(h('p', { class: 'potisk-napoveda', text: 'Tato strana bude stejná jako strana ' + s.zdroj + '. Nahrajte nejdřív fotku' + (BEZ_TEXTU ? '' : ' nebo napište text') + ' výše.' }));
       return sek;
     }
     sek.appendChild(h('p', { class: 'potisk-napoveda', text: 'Stejná fotka, výřez i text jako strana ' + s.zdroj + ' (jen pro čtení).' }));
@@ -800,7 +801,7 @@
     return h('form', { class: 'potisk-krok', novalidate: 'novalidate', onsubmit: function (e) { e.preventDefault(); odesli(); } },
       h('h2', { class: 'potisk-nadpis', text: cisloKroku(3) + 'Dokončení' }),
       VELIKOSTI.length ? poleVelikosti() : null,
-      PLOCHA ? poleKPoznamce() : null,
+      BEZ_TEXTU ? poleKPoznamce() : null,
       h('div', { class: 'potisk-radek' },
         h('input', { type: 'checkbox', id: 'potisk-dilna', checked: stav.dilna, onchange: function (e) { stav.dilna = e.target.checked; uloz(); } }),
         h('label', { for: 'potisk-dilna', text: 'Ořez prosím připravte v dílně' })
@@ -872,7 +873,7 @@
       const st = slotStav(nutne[i].id);
       if (st.nahrava) { zobrazChybu('Počkejte prosím, než se fotka nahraje.'); return; }
       if ((st.upload && st.vyprselo) || (!st.upload && !PT.maText(st.text))) {
-        zobrazChybu(PLOCHA ? 'Nahrajte prosím fotku.' : 'Nahrajte prosím fotku nebo napište text: ' + nutne[i].nazev + '.', 'potisk-' + nutne[i].id + '-soubor');
+        zobrazChybu(BEZ_TEXTU ? 'Nahrajte prosím fotku.' : 'Nahrajte prosím fotku nebo napište text: ' + nutne[i].nazev + '.', 'potisk-' + nutne[i].id + '-soubor');
         return;
       }
     }
@@ -886,7 +887,7 @@
     if (!stav.prava) { zobrazChybu('Pro pokračování potvrďte prosím právo k použití fotografie.', 'potisk-prava'); return; }
 
     const data = { produktId: P.produktId, rozvrzeni: stav.rozvrzeni, sloty: {}, dilnaOrizne: stav.dilna, potvrzeniPrav: true, mnozstvi: stav.mnozstvi };
-    if (PLOCHA) data.poznamka = stav.poznamka.trim();
+    if (BEZ_TEXTU) data.poznamka = stav.poznamka.trim();
     if (VELIKOSTI.length) data.velikost = stav.velikost;
     // Typ a přání; cenu server bere ze svého nastavení
     data.uprava = (UP && stav.uprava.typ !== 'zadna') ? { typ: stav.uprava.typ, prani: stav.uprava.prani.trim() } : { typ: 'zadna', prani: '' };
