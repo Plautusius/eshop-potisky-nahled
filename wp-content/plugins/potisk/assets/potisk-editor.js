@@ -8,15 +8,21 @@
   const P = global.POTISK;
   if (!koren || !P) return;
   const G = global.PotiskGeometrie;
-  const PT = global.PotiskText;
+  // Plochý výrobek (odznak, podtácek…) nenačítá skripty textu – místo nich prázdná náhrada
+  const PT = global.PotiskText || { vychozi: function () { return null; }, maText: function () { return false; }, over: function () { return null; } };
   const TU = global.PotiskTextUI;
   const CT = P.text || null; // nastavení textu na hrnku
+  const PS = P.sablona || {};
+  const PLOCHA = PS.druh === 'plocha'; // jedna fotka na celou plochu, bez textu, s volitelnou poznámkou pro dílnu
+  const MAX_KS = P.maxKs > 0 ? P.maxKs : 20;
   const UP = P.uprava || null; // nastavení placené úpravy (ceny jen ze serveru)
 
   const KLIC = 'potisk:' + P.produktId;
   const PRE = P.predvyplneni || null; // položka z košíku (Upravit / Duplikovat a upravit)
+  const VELIKOSTI = PLOCHA && Array.isArray(P.velikosti) ? P.velikosti : []; // povinná volba velikosti (tričko)
   const TEXT_TLACITKA = PRE ? (PRE.rezim === 'upravit' ? 'Uložit změny v košíku' : 'Přidat kopii do košíku') : 'Přidat do košíku';
   const NAZVY_ROZVRZENI = {
+    cela: 'Celá plocha',
     panorama: 'Panorama kolem dokola',
     stejna_obe: 'Stejná fotka z obou stran',
     dve_ruzne: 'Dvě různé fotky'
@@ -33,6 +39,8 @@
     dilna: false,
     prava: false,
     mnozstvi: 1,
+    poznamka: '',
+    velikost: '',
     uprava: { typ: 'zadna', prani: '' },
     odesilani: false,
     chyba: ''
@@ -94,7 +102,7 @@
     if (TU) TU.planujVse(); // přesný náhled textu se po změně výřezu obnoví (s odstupem)
     if (PRE) return; // úprava položky z košíku nepřepisuje rozpracovaný stav v sessionStorage
     try {
-      const data = { rozvrzeni: stav.rozvrzeni, dilna: stav.dilna, prava: stav.prava, mnozstvi: stav.mnozstvi, uprava: stav.uprava, sloty: {} };
+      const data = { rozvrzeni: stav.rozvrzeni, dilna: stav.dilna, prava: stav.prava, mnozstvi: stav.mnozstvi, poznamka: stav.poznamka, velikost: stav.velikost, uprava: stav.uprava, sloty: {} };
       Object.keys(stav.sloty).forEach(function (id) {
         const s = stav.sloty[id];
         if (s.upload || PT.maText(s.text)) data.sloty[id] = { upload: s.upload, rot: s.rot, vyrez: s.vyrez, uprav: !!s.uprav, text: s.text, pozadi: s.pozadi };
@@ -109,7 +117,9 @@
       if (P.rozvrzeni[data.rozvrzeni]) stav.rozvrzeni = data.rozvrzeni;
       stav.dilna = !!data.dilna;
       stav.prava = PRE ? PRE.rezim === 'upravit' : !!data.prava; // kopii je potřeba potvrdit znovu
-      stav.mnozstvi = Math.min(20, Math.max(1, parseInt(data.mnozstvi, 10) || 1));
+      stav.mnozstvi = Math.min(MAX_KS, Math.max(1, parseInt(data.mnozstvi, 10) || 1));
+      if (PLOCHA && typeof data.poznamka === 'string') stav.poznamka = data.poznamka.slice(0, P.poznamkaMax || 500);
+      if (VELIKOSTI.length && typeof data.velikost === 'string' && VELIKOSTI.indexOf(data.velikost) >= 0) stav.velikost = data.velikost;
       if (data.uprava && typeof data.uprava.prani === 'string' && povolenaUprava(data.uprava.typ)) {
         stav.uprava = { typ: data.uprava.typ, prani: data.uprava.prani.slice(0, UP.max_prani || 1000) };
       }
@@ -208,7 +218,22 @@
     if (TU) { TU.vykresliVse(); TU.obnovTlacitko(); }
   }
 
+  // Víc rozvržení (hrnek) = výběr karet; jediné rozvržení (plochý výrobek) = jen řádek s popisem a cenou
+  function maVyberRozvrzeni() {
+    return Object.keys(P.rozvrzeni).length > 1;
+  }
+  function cisloKroku(n) {
+    return (maVyberRozvrzeni() ? n : n - 1) + '. ';
+  }
+
   function krokRozvrzeni() {
+    if (!maVyberRozvrzeni()) {
+      return h('section', { class: 'potisk-krok potisk-krok--info' },
+        PS.popis_vyrobku ? h('p', { class: 'potisk-popis-vyrobku', text: PS.popis_vyrobku + '.' }) : null,
+        h('p', { class: 'potisk-cena-radek', id: 'potisk-cena-radek', 'aria-live': 'polite' }),
+        P.mnozstevni && P.mnozstevni.text ? h('p', { class: 'potisk-napoveda', text: P.mnozstevni.text }) : null
+      );
+    }
     const karty = Object.keys(P.rozvrzeni).map(function (k) {
       const id = 'potisk-rozvrzeni-' + k;
       return h('label', { class: 'potisk-karta' + (stav.rozvrzeni === k ? ' potisk-karta--aktivni' : ''), for: id },
@@ -232,7 +257,7 @@
 
   function krokFotky() {
     const sek = h('section', { class: 'potisk-krok' },
-      h('h2', { class: 'potisk-nadpis', text: '2. Nahrajte fotku nebo napište text' })
+      h('h2', { class: 'potisk-nadpis', text: cisloKroku(2) + (PLOCHA ? 'Nahrajte fotku' : 'Nahrajte fotku nebo napište text') })
     );
     sloty().forEach(function (s) {
       sek.appendChild(s.zdroj ? kopieSlotu(s) : slotNahrani(s));
@@ -261,7 +286,7 @@
     const idVstup = 'potisk-' + s.id + '-soubor';
     const idNapoveda = 'potisk-' + s.id + '-napoveda';
     const idChyba = 'potisk-' + s.id + '-chyba';
-    const sek = h('div', { class: 'potisk-slot' }, h('h3', { class: 'potisk-slot-nazev', text: s.nazev }));
+    const sek = h('div', { class: 'potisk-slot' }, h('h3', { class: 'potisk-slot-nazev', text: PLOCHA ? 'Vaše fotka' : s.nazev }));
 
     const vstup = h('input', {
       type: 'file', id: idVstup, class: 'potisk-soubor', accept: 'image/jpeg,image/png',
@@ -315,12 +340,15 @@
     const st = slotStav(zdrojId);
     const ps = P.sablona;
     const img = h('img', { class: 'potisk-obr', alt: '', draggable: 'false' });
-    const okrajX = (ps.bezpecny_okraj_mm / s.w) * 100;
-    const okrajY = (ps.bezpecny_okraj_mm / s.h) * 100;
-    const prvky = [
-      img,
-      h('div', { class: 'potisk-okraj', style: 'left:' + okrajX + '%;right:' + okrajX + '%;top:' + okrajY + '%;bottom:' + okrajY + '%', 'aria-hidden': 'true' })
-    ];
+    // Plochý výrobek: viditelná plocha je uprostřed desky (okolo zahnutí / spadávka), bezpečný okraj se měří od jejího kraje
+    const vw = PLOCHA ? ps.vidit_sirka_mm : s.w;
+    const vh = PLOCHA ? ps.vidit_vyska_mm : s.h;
+    const okrajX = (((s.w - vw) / 2 + ps.bezpecny_okraj_mm) / s.w) * 100;
+    const okrajY = (((s.h - vh) / 2 + ps.bezpecny_okraj_mm) / s.h) * 100;
+    const okrajKruh = PLOCHA && ps.tvar === 'kruh';
+    const prvky = [img];
+    if (PLOCHA && (vw < s.w - 0.001 || vh < s.h - 0.001)) prvky.push(maskaPlochy(s, ps, vw, vh));
+    prvky.push(h('div', { class: 'potisk-okraj' + (okrajKruh ? ' potisk-okraj--kruh' : ''), style: 'left:' + okrajX + '%;right:' + okrajX + '%;top:' + okrajY + '%;bottom:' + okrajY + '%', 'aria-hidden': 'true' }));
     if (stav.rozvrzeni === 'panorama') {
       const sirka = (ps.mezera_u_ucha_mm / s.w) * 100;
       ['levy', 'pravy'].forEach(function (strana) {
@@ -332,7 +360,7 @@
     const idPlocha = 'potisk-' + s.id + '-plocha';
     const rozbaleno = interaktivni && !!st.uprav;
     const plocha = h('div', {
-      class: 'potisk-plocha' + (rozbaleno ? ' potisk-plocha--aktivni' : ''), id: idPlocha,
+      class: 'potisk-plocha' + (rozbaleno ? ' potisk-plocha--aktivni' : '') + (okrajKruh ? ' potisk-plocha--kruh' : ''), id: idPlocha,
       style: 'aspect-ratio:' + s.w + ' / ' + s.h + ';--pomer:' + (s.w / s.h),
       tabindex: rozbaleno ? '0' : null,
       role: rozbaleno ? 'group' : 'img',
@@ -373,12 +401,37 @@
     }
     obal.appendChild(kval);
     if (rozbaleno) {
-      obal.appendChild(h('p', { class: 'potisk-legenda', text: 'Co je za čárkovanou čárou, může se při výrobě oříznout.' + (stav.rozvrzeni === 'panorama' ? ' Červené okraje zakryje ucho hrnku.' : '') }));
+      obal.appendChild(h('p', { class: 'potisk-legenda', text: PLOCHA ? legendaPlochy(ps, vw, vh, s) : 'Co je za čárkovanou čárou, může se při výrobě oříznout.' + (stav.rozvrzeni === 'panorama' ? ' Červené okraje zakryje ucho hrnku.' : '') }));
       if (!global.matchMedia || global.matchMedia('(hover: hover) and (pointer: fine)').matches) {
         obal.appendChild(h('p', { class: 'potisk-tip', text: 'Tip: klikněte do fotky a kolečkem myši ji přiblížíte. Fotku posunete tažením.' }));
       }
     }
     return obal;
+  }
+
+  // Ztmavení mimo viditelnou plochu plochého výrobku (kruh / zaoblený obdélník / obdélník) se štítkem
+  function maskaPlochy(s, ps, vw, vh) {
+    const ox = ((s.w - vw) / 2 / s.w) * 100;
+    const oy = ((s.h - vh) / 2 / s.h) * 100;
+    let radius = '';
+    if (ps.tvar === 'kruh') radius = 'border-radius:50%;';
+    else if (ps.tvar === 'zaobleny' && ps.zaobleni_mm > 0) radius = 'border-radius:' + (ps.zaobleni_mm / vw * 100) + '% / ' + (ps.zaobleni_mm / vh * 100) + '%;';
+    const maska = h('div', {
+      class: 'potisk-maska', 'aria-hidden': 'true',
+      style: 'left:' + ox + '%;top:' + oy + '%;width:' + (vw / s.w * 100) + '%;height:' + (vh / s.h * 100) + '%;' + radius
+    });
+    // štítek jen tam, kde je dost místa (u spadávky 1 mm je vysvětlení v legendě pod náhledem)
+    if (oy >= 4) {
+      maska.appendChild(h('span', { class: 'potisk-maska-popis', style: 'bottom:100%;height:' + oy / (vh / s.h * 100) * 100 + '%', text: ps.tvar === 'kruh' ? 'Tento okraj se zahne dozadu' : 'Spadávka – oříznuto' }));
+    }
+    return maska;
+  }
+  function legendaPlochy(ps, vw, vh, s) {
+    const mimo = vw < s.w - 0.001 || vh < s.h - 0.001;
+    const veta = ps.tvar === 'kruh'
+      ? 'Ztmavený okraj se zahne dozadu a nebude vidět.'
+      : 'Ztmavený okraj je spadávka – při výrobě se ořízne.';
+    return (mimo ? veta + ' ' : '') + 'Co je za čárkovanou čárou, může se při výrobě oříznout nebo zakrýt.';
   }
 
   function tlacitko(id, text, popisek, akce, trida) {
@@ -712,10 +765,12 @@
   function obnovCenu() {
     const r = document.getElementById('potisk-cena-radek');
     const c = document.getElementById('potisk-cena-celkem');
-    const jednotka = P.cena + cenaUpravy();
+    // množstevní cena (plochý výrobek): od prahu platí nižší cena; v košíku se počítají všechny kusy výrobku dohromady
+    const zaklad = (P.mnozstevni && stav.mnozstvi >= P.mnozstevni.od) ? Math.min(P.cena, P.mnozstevni.cena) : P.cena;
+    const jednotka = zaklad + cenaUpravy();
     const text = cenaUpravy()
-      ? kc(P.cena) + ' + úprava fotky ' + kc(cenaUpravy()) + ' = ' + kc(jednotka) + ' × ' + stav.mnozstvi + ' ks = ' + kc(jednotka * stav.mnozstvi)
-      : kc(P.cena) + ' × ' + stav.mnozstvi + ' ks = ' + kc(P.cena * stav.mnozstvi);
+      ? kc(zaklad) + ' + úprava fotky ' + kc(cenaUpravy()) + ' = ' + kc(jednotka) + ' × ' + stav.mnozstvi + ' ks = ' + kc(jednotka * stav.mnozstvi)
+      : kc(zaklad) + ' × ' + stav.mnozstvi + ' ks = ' + kc(zaklad * stav.mnozstvi);
     const dodatek = (UP && stav.uprava.typ === 'narocna') ? ' (náročnější úpravu zaplatíte zvlášť až po odsouhlasení ceny)' : '';
     if (r) r.textContent = 'Cena: ' + text + dodatek;
     if (c) c.textContent = kc(jednotka * stav.mnozstvi);
@@ -729,13 +784,13 @@
       disabled: stav.odesilani || !!(TU && TU.blokuje()), text: stav.odesilani ? 'Ukládám…' : TEXT_TLACITKA
     });
     const mnoz = h('input', {
-      type: 'number', id: 'potisk-mnozstvi', class: 'potisk-vstup', min: '1', max: '20', step: '1', inputmode: 'numeric', value: String(stav.mnozstvi),
+      type: 'number', id: 'potisk-mnozstvi', class: 'potisk-vstup', min: '1', max: String(MAX_KS), step: '1', inputmode: 'numeric', value: String(stav.mnozstvi),
       oninput: function (e) {
         const n = parseInt(e.target.value, 10);
-        if (n >= 1 && n <= 20) { stav.mnozstvi = n; obnovCenu(); uloz(); }
+        if (n >= 1 && n <= MAX_KS) { stav.mnozstvi = n; obnovCenu(); uloz(); }
       },
       onchange: function (e) {
-        const n = Math.min(20, Math.max(1, parseInt(e.target.value, 10) || 1));
+        const n = Math.min(MAX_KS, Math.max(1, parseInt(e.target.value, 10) || 1));
         stav.mnozstvi = n;
         e.target.value = String(n);
         obnovCenu();
@@ -743,7 +798,9 @@
       }
     });
     return h('form', { class: 'potisk-krok', novalidate: 'novalidate', onsubmit: function (e) { e.preventDefault(); odesli(); } },
-      h('h2', { class: 'potisk-nadpis', text: '3. Dokončení' }),
+      h('h2', { class: 'potisk-nadpis', text: cisloKroku(3) + 'Dokončení' }),
+      VELIKOSTI.length ? poleVelikosti() : null,
+      PLOCHA ? poleKPoznamce() : null,
       h('div', { class: 'potisk-radek' },
         h('input', { type: 'checkbox', id: 'potisk-dilna', checked: stav.dilna, onchange: function (e) { stav.dilna = e.target.checked; uloz(); } }),
         h('label', { for: 'potisk-dilna', text: 'Ořez prosím připravte v dílně' })
@@ -760,6 +817,41 @@
       tlacitkoKosik,
       h('p', { class: 'potisk-chyba potisk-chyba--kosik', id: idChyba, role: 'alert', text: stav.chyba || null }),
       h('p', { class: 'potisk-napoveda', text: 'Před výrobou vám pošleme náhled ke schválení.' })
+    );
+  }
+
+  // Povinná volba velikosti (jen produkty, které mají seznam velikostí)
+  function poleVelikosti() {
+    const sel = h('select', {
+      id: 'potisk-velikost', class: 'potisk-vstup potisk-velikost', required: true, 'aria-required': 'true',
+      onchange: function (e) { stav.velikost = e.target.value; uloz(); }
+    }, h('option', { value: '', text: 'Vyberte velikost' }),
+      VELIKOSTI.map(function (v) { return h('option', { value: v, text: v }); }));
+    sel.value = stav.velikost;
+    return h('div', { class: 'potisk-radek potisk-radek--velikost' },
+      h('label', { for: 'potisk-velikost', text: 'Velikost' }),
+      sel
+    );
+  }
+
+  // Volitelná poznámka pro dílnu (plochý výrobek): nápis, který majitel doplní ručně, nebo přání k úpravě fotky
+  function poleKPoznamce() {
+    const max = P.poznamkaMax || 500;
+    const pocet = h('span', { id: 'potisk-poznamka-pocet', class: 'potisk-text-pocet', text: stav.poznamka.length + ' / ' + max });
+    const pole = h('textarea', {
+      id: 'potisk-poznamka', class: 'potisk-vstup potisk-poznamka', rows: '3', maxlength: String(max), 'aria-describedby': 'potisk-poznamka-pocet',
+      placeholder: 'Např. nápis „Pro babičku“ pod fotku, nebo jak upravit fotku',
+      oninput: function (e) {
+        stav.poznamka = e.target.value.slice(0, max);
+        pocet.textContent = stav.poznamka.length + ' / ' + max;
+        uloz();
+      }
+    });
+    pole.value = stav.poznamka;
+    return h('div', { class: 'potisk-radek potisk-radek--poznamka' },
+      h('label', { for: 'potisk-poznamka', text: 'Poznámka pro dílnu (nepovinné) – např. nápis, který chcete doplnit, nebo jak upravit fotku' }),
+      pole,
+      h('p', { class: 'potisk-napoveda' }, pocet, ' Nápis do náhledu zatím nepíšeme – doplní ho dílna a pošle vám návrh ke schválení.')
     );
   }
 
@@ -780,10 +872,11 @@
       const st = slotStav(nutne[i].id);
       if (st.nahrava) { zobrazChybu('Počkejte prosím, než se fotka nahraje.'); return; }
       if ((st.upload && st.vyprselo) || (!st.upload && !PT.maText(st.text))) {
-        zobrazChybu('Nahrajte prosím fotku nebo napište text: ' + nutne[i].nazev + '.', 'potisk-' + nutne[i].id + '-soubor');
+        zobrazChybu(PLOCHA ? 'Nahrajte prosím fotku.' : 'Nahrajte prosím fotku nebo napište text: ' + nutne[i].nazev + '.', 'potisk-' + nutne[i].id + '-soubor');
         return;
       }
     }
+    if (VELIKOSTI.length && VELIKOSTI.indexOf(stav.velikost) < 0) { zobrazChybu('Vyberte prosím velikost.', 'potisk-velikost'); return; }
     const textChyba = TU ? TU.blokuje() : '';
     if (textChyba) { zobrazChybu(textChyba); return; }
     if (UP && stav.uprava.typ !== 'zadna' && !stav.uprava.prani.trim()) {
@@ -793,6 +886,8 @@
     if (!stav.prava) { zobrazChybu('Pro pokračování potvrďte prosím právo k použití fotografie.', 'potisk-prava'); return; }
 
     const data = { produktId: P.produktId, rozvrzeni: stav.rozvrzeni, sloty: {}, dilnaOrizne: stav.dilna, potvrzeniPrav: true, mnozstvi: stav.mnozstvi };
+    if (PLOCHA) data.poznamka = stav.poznamka.trim();
+    if (VELIKOSTI.length) data.velikost = stav.velikost;
     // Typ a přání; cenu server bere ze svého nastavení
     data.uprava = (UP && stav.uprava.typ !== 'zadna') ? { typ: stav.uprava.typ, prani: stav.uprava.prani.trim() } : { typ: 'zadna', prani: '' };
     sloty().forEach(function (s) {
