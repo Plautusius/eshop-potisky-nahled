@@ -25,6 +25,9 @@ p { text-wrap: pretty; }
 :where(h1, h2, h3) { text-wrap: balance; font-variation-settings: "opsz" 60; }
 a { text-underline-offset: .2em; text-decoration-thickness: 1px; }
 :focus-visible { outline: 2px solid var(--d-hlina); outline-offset: 3px; }
+:focus:not(:focus-visible) { outline: none; }
+.dilna-otazka summary:focus { outline: none; }
+.dilna-otazka summary:focus-visible { outline: 2px solid var(--d-hlina); outline-offset: 4px; }
 
 /* --- Typografické prvky --- */
 .dilna-stitek {
