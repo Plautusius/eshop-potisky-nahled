@@ -11,7 +11,7 @@ document.body.appendChild(o);o.querySelector('button').onclick=function(){o.styl
 function ukaz(e){e.preventDefault();e.stopPropagation();o.style.display='flex'}
 document.addEventListener('submit',ukaz,true);
 document.addEventListener('click',function(e){var a=e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'';
-if(/add-to-cart|\/kosik|\/pokladna|\/muj-ucet|\/odstoupeni/.test(h)||a.matches('.single_add_to_cart_button,.wc-block-mini-cart__button,.wp-block-woocommerce-customer-account a'))ukaz(e)},true);
+if(/add-to-cart|\/pokladna/.test(h)||a.matches('.single_add_to_cart_button,.wc-block-mini-cart__button,.checkout-button'))ukaz(e)},true);
 document.querySelectorAll('input[type=file]').forEach(function(i){i.addEventListener('click',ukaz,true)})});</script>
 
 	<meta charset="UTF-8" />
@@ -322,27 +322,37 @@ var woocommerce_params = {"ajax_url":"/wp-admin/admin-ajax.php","wc_ajax_url":"/
 	<div class="wp-block-group alignfull has-global-padding is-layout-constrained wp-block-group-is-layout-constrained" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
 		
 		<h1 class="wp-block-post-title">Doprava a platba</h1>
-		<div class="entry-content alignfull wp-block-post-content has-global-padding is-layout-constrained wp-block-post-content-is-layout-constrained"><div class="potisk-navrh" role="note" style="border:3px solid #b00020;background:#fde8e8;color:#5c0010;padding:12px 16px;margin:0 0 20px;border-radius:6px;font-weight:700">NÁVRH ze dne 30. 11. 2026 – text nebyl právně posouzen. Před zveřejněním ho musí schválit majitel (ideálně advokát).</div>
+		<div class="entry-content alignfull wp-block-post-content has-global-padding is-layout-constrained wp-block-post-content-is-layout-constrained"><div class="potisk-navrh" role="note" style="border:3px solid #b00020;background:#fde8e8;color:#5c0010;padding:12px 16px;margin:0 0 20px;border-radius:6px;font-weight:700">NÁVRH ze dne 1. 12. 2026 – text nebyl právně posouzen. Před zveřejněním ho musí schválit majitel (ideálně advokát).</div>
 <h2>Platba</h2>
-<p>Platíte předem <strong>bankovním převodem</strong>. Po objednání dostanete e-mail s číslem účtu a <strong>variabilním symbolem</strong>. Variabilní symbol prosím vždy uveďte, jinak platbu nedokážeme spárovat.</p>
-<p>Číslo účtu: [DOPLNÍ MAJITEL: číslo bankovního účtu]</p>
-<p>Výrobek s vaší fotkou začneme vyrábět, až když:</p>
+<p>Platíte předem <strong>bankovním převodem (QR platba)</strong>. Po objednání dostanete e-mail s&nbsp;číslem účtu a <strong>variabilním symbolem</strong>. Variabilní symbol prosím vždy uveďte, jinak platbu nedokážeme spárovat.</p>
+<p>Číslo účtu: [DOPLNÍ MAJITEL: číslo účtu / kód banky]</p>
+<p>Splatnost: [DOPLNÍ MAJITEL: počet dnů] dnů od objednání. Pokud platba v&nbsp;této lhůtě nepřijde, [DOPLNÍ MAJITEL: objednávku zrušíme / pošleme upomínku].</p>
+<p>Platbu kartou zatím nenabízíme.</p>
+<p>Výrobek s&nbsp;vaší fotkou nebo na vaše zadání začneme vyrábět, až když:</p>
 <ul>
 <li>přijde platba na náš účet a</li>
-<li>schválíte náhled (korekturu), který vám pošleme e-mailem.</li>
+<li>schválíte náhled (korekturu) nebo návrh, který vám pošleme e-mailem.</li>
 </ul>
-<p>Platba kartou zatím není možná. [DOPLNÍ MAJITEL: zda a kdy bude platební brána]</p>
-<h2>Doprava</h2>
-<p>Cenu dopravy vždy uvidíte v košíku a v pokladně ještě před odesláním objednávky.</p>
+<p>Hrnek s&nbsp;hotovým motivem z&nbsp;naší nabídky se vyrábí hned po zaplacení, bez korektury.</p>
+<h2>Doba dodání</h2>
 <ul>
-<li>[DOPLNÍ MAJITEL: dopravci, způsoby doručení a ceny]</li>
+<li>Hrnky s&nbsp;vlastní fotkou odešleme obvykle do [DOPLNÍ MAJITEL: počet] pracovních dnů od zaplacení a&nbsp;schválení náhledu. Přesný předpokládaný den odeslání vidíte u&nbsp;výrobku a&nbsp;v&nbsp;e-mailu.</li>
+<li>Hrnky s&nbsp;hotovým motivem odešleme obvykle do [DOPLNÍ MAJITEL: počet] pracovních dnů od zaplacení.</li>
+<li>Výrobky na vlastní zadání (magnetky, puzzle, trička…) odešleme obvykle do [DOPLNÍ MAJITEL: počet] pracovních dnů od zaplacení a&nbsp;schválení návrhu. Návrh vám pošleme obvykle do [DOPLNÍ MAJITEL: počet] pracovních dnů od objednání.</li>
+<li>Zásilkovna obvykle doručí na výdejní místo do [DOPLNÍ MAJITEL: počet] pracovních dnů od odeslání.</li>
+<li><strong>Nejpozději</strong> výrobek odešleme do [DOPLNÍ MAJITEL: např. 30 dnů] dnů od zaplacení a&nbsp;schválení náhledu nebo návrhu.</li>
 </ul>
-<p>Obvyklá doba výroby a odeslání: [DOPLNÍ MAJITEL: obvyklá doba výroby a odeslání]</p>
+<h2>Doprava</h2>
+<p>Cenu dopravy vždy uvidíte v&nbsp;košíku a&nbsp;v&nbsp;pokladně ještě před odesláním objednávky.</p>
+<ul>
+<li>Zásilkovna – výdejní místo: [DOPLNÍ MAJITEL: cena] Kč. Výdejní místo vyberete v&nbsp;pokladně kliknutím na „Vybrat výdejní místo“.</li>
+<li>[DOPLNÍ MAJITEL: další dopravci a&nbsp;způsoby doručení, pokud nějací budou]</li>
+</ul>
 <h2>Osobní odběr</h2>
-<p>[DOPLNÍ MAJITEL: zda nabízí osobní odběr a kde]</p>
-<p>Pokud osobní odběr nabízíme, je možný jen u objednávky <strong>zaplacené předem</strong> převodem. Na místě neprobíhá žádná platba.</p>
+<p>[DOPLNÍ MAJITEL: zda nabízí osobní odběr, kde, kdy a&nbsp;za kolik – jinak tento oddíl smažte]</p>
+<p>Pokud osobní odběr nabízíme, je možný jen u&nbsp;objednávky <strong>zaplacené předem</strong> převodem. Na místě neprobíhá žádná platba.</p>
 <h2>Převzetí zásilky</h2>
-<p>Při převzetí prosím zkontrolujte, zda není obal poškozený. Pokud ano, sepište to s dopravcem, zásilku vyfoťte a obal si nechte. Pomůže to vyřídit reklamaci.</p>
+<p>Při převzetí prosím zkontrolujte, zda není obal poškozený. Pokud ano, sepište to s&nbsp;dopravcem, zásilku vyfoťte a&nbsp;obal si nechte. Pomůže nám to vyřídit škodu s&nbsp;dopravcem. Pokud poškození nesepíšete, o&nbsp;svá práva z&nbsp;vadného plnění nepřicházíte.</p>
 </div>
 	</div>
 	
@@ -371,7 +381,7 @@ var woocommerce_params = {"ajax_url":"/wp-admin/admin-ajax.php","wc_ajax_url":"/
 <div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:44%">
 <p class="dilna-paticka-nazev wp-block-site-title"><a href="https://plautusius.github.io/eshop-potisky-nahled" target="_self" rel="home">Potisk – TESTOVACÍ OBCHOD</a></p>
 
-<p class="wp-block-paragraph">Malá rodinná dílna z&nbsp;Chomutova. Hrnky s&nbsp;vašimi fotografiemi potiskujeme jeden po druhém a&nbsp;vyrábíme až podle náhledu, který sami schválíte.</p>
+<p class="wp-block-paragraph">Malá rodinná dílna z&nbsp;Chomutova. Hrnky s&nbsp;vašimi fotografiemi potiskujeme jeden po druhém a&nbsp;výrobky s&nbsp;vašimi fotografiemi vyrábíme až podle náhledu, který sami schválíte.</p>
 
 </div>
 
@@ -430,14 +440,14 @@ var woocommerce_params = {"ajax_url":"/wp-admin/admin-ajax.php","wc_ajax_url":"/
 </div>
 
 
-<p class="alignwide dilna-paticka-spodek wp-block-paragraph">© 2026 Potisk – TESTOVACÍ OBCHOD · Vyrobeno v Chomutově</p>
+<p class="alignwide dilna-paticka-spodek wp-block-paragraph">© 2026 Potisk – TESTOVACÍ OBCHOD · Potištěno v&nbsp;Chomutově</p>
 
 </footer>
 
 
 </footer>
 </div>
-<style>.potisk-odstoupit{text-align:center;padding:14px 16px;margin:0;background:#f1f1ee;border-top:2px solid #1d1d1b;font:700 17px/1.4 system-ui,sans-serif}.potisk-odstoupit a{color:#1d1d1b;text-decoration:underline;text-underline-offset:3px}.potisk-odstoupit .potisk-oddelovac{margin:0 14px}.potisk-pravni-odkazy{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-top:8px;font:400 14px/1.6 system-ui,sans-serif}.potisk-pravni-odkazy a{white-space:nowrap;text-underline-offset:2px}</style><div class="potisk-odstoupit"><a href="https://plautusius.github.io/eshop-potisky-nahled/?potisk_odstoupeni=1" rel="nofollow">Odstoupit od smlouvy</a><span class="potisk-oddelovac" aria-hidden="true">|</span><a href="https://plautusius.github.io/eshop-potisky-nahled/?potisk_reklamace=1" rel="nofollow">Reklamovat zboží</a></div><script type="speculationrules">
+<style>.potisk-odstoupit{text-align:center;padding:14px 16px;margin:0;background:#f1f1ee;border-top:2px solid #1d1d1b;font:700 17px/1.4 system-ui,sans-serif}.potisk-odstoupit a{color:#1d1d1b;text-decoration:underline;text-underline-offset:3px}.potisk-odstoupit .potisk-oddelovac{margin:0 14px}.potisk-pravni-odkazy{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-top:8px;font:400 14px/1.6 system-ui,sans-serif}.potisk-pravni-odkazy a{white-space:nowrap;text-underline-offset:2px}</style><div class="potisk-odstoupit"><a href="https://plautusius.github.io/eshop-potisky-nahled/odstoupeni-od-smlouvy/" rel="nofollow">Odstoupit od smlouvy</a><span class="potisk-oddelovac" aria-hidden="true">|</span><a href="https://plautusius.github.io/eshop-potisky-nahled/reklamace-zbozi/" rel="nofollow">Reklamovat zboží</a></div><script type="speculationrules">
 {"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/potisk-dilna/*","/wp-content/themes/twentytwentyfive/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
 </script>
 <script data-wp-router-options="{&quot;loadOnClientNavigation&quot;:true}" fetchpriority="low" id="@wordpress/block-library/navigation/view-js-module" src="https://plautusius.github.io/eshop-potisky-nahled/wp-includes/js/dist/script-modules/block-library/navigation/view.min.js" type="module"></script>

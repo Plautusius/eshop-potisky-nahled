@@ -11,7 +11,7 @@ document.body.appendChild(o);o.querySelector('button').onclick=function(){o.styl
 function ukaz(e){e.preventDefault();e.stopPropagation();o.style.display='flex'}
 document.addEventListener('submit',ukaz,true);
 document.addEventListener('click',function(e){var a=e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'';
-if(/add-to-cart|\/kosik|\/pokladna|\/muj-ucet|\/odstoupeni/.test(h)||a.matches('.single_add_to_cart_button,.wc-block-mini-cart__button,.wp-block-woocommerce-customer-account a'))ukaz(e)},true);
+if(/add-to-cart|\/pokladna/.test(h)||a.matches('.single_add_to_cart_button,.wc-block-mini-cart__button,.checkout-button'))ukaz(e)},true);
 document.querySelectorAll('input[type=file]').forEach(function(i){i.addEventListener('click',ukaz,true)})});</script>
 
 	<meta charset="UTF-8" />
@@ -322,30 +322,31 @@ var woocommerce_params = {"ajax_url":"/wp-admin/admin-ajax.php","wc_ajax_url":"/
 	<div class="wp-block-group alignfull has-global-padding is-layout-constrained wp-block-group-is-layout-constrained" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
 		
 		<h1 class="wp-block-post-title">Kontakt</h1>
-		<div class="entry-content alignfull wp-block-post-content has-global-padding is-layout-constrained wp-block-post-content-is-layout-constrained"><div class="potisk-navrh" role="note" style="border:3px solid #b00020;background:#fde8e8;color:#5c0010;padding:12px 16px;margin:0 0 20px;border-radius:6px;font-weight:700">NÁVRH ze dne 30. 11. 2026 – text nebyl právně posouzen. Před zveřejněním ho musí schválit majitel (ideálně advokát).</div>
-<p>Jsme malá rodinná dílna z Chomutova. Potiskujeme hrnky a další výrobky vašimi fotkami.</p>
+		<div class="entry-content alignfull wp-block-post-content has-global-padding is-layout-constrained wp-block-post-content-is-layout-constrained"><div class="potisk-navrh" role="note" style="border:3px solid #b00020;background:#fde8e8;color:#5c0010;padding:12px 16px;margin:0 0 20px;border-radius:6px;font-weight:700">NÁVRH ze dne 1. 12. 2026 – text nebyl právně posouzen. Před zveřejněním ho musí schválit majitel (ideálně advokát).</div>
+<p>Jsme malá rodinná dílna z&nbsp;Chomutova. Potiskujeme hrnky a&nbsp;další výrobky vašimi fotkami.</p>
 <h2>Kdo vám prodává</h2>
 <ul>
-<li>Jméno a příjmení (podnikatel): Vlastislav Platl</li>
-<li>Obchodní firma / název obchodu: [DOPLNÍ MAJITEL: název, pod kterým podniká]</li>
-<li>Sídlo (místo podnikání): Kamenný vrch 5272, 430 04 Chomutov</li>
+<li>Prodávající: <strong>Vlastislav Platl</strong>, fyzická osoba podnikající na základě živnostenského oprávnění, zapsaná v&nbsp;živnostenském rejstříku vedeném Městským úřadem Chomutov</li>
+<li>Místo podnikání (sídlo): Kamenný vrch 5272, 430 04 Chomutov</li>
 <li>IČO: 76644049</li>
-<li>Zápis: fyzická osoba podnikající podle živnostenského zákona, zapsaná v živnostenském rejstříku – [DOPLNÍ MAJITEL: příslušný živnostenský úřad]</li>
-<li>DPH: Nejsem plátce DPH [OVĚŘÍ MAJITEL]</li>
+<li>DPH: prodávající není plátcem DPH</li>
 <li>E-mail: Veronika.platlova@seznam.cz</li>
 <li>Telefon: 725 342 850</li>
-<li>Adresa pro reklamace a vracení zboží: Vlastislav Platl, Kamenný vrch 5272, 430 04 Chomutov</li>
+<li>Adresa pro reklamace a&nbsp;vracení zboží: Vlastislav Platl, Kamenný vrch 5272, 430 04 Chomutov</li>
 </ul>
 <h2>Jak nás kontaktovat</h2>
 <p>Nejrychleji e-mailem na Veronika.platlova@seznam.cz. Do zprávy prosím napište číslo objednávky.</p>
 <p>Telefon: 725 342 850.</p>
-<h2>Reklamace a odstoupení</h2>
+<p>Stížnosti (i&nbsp;jiné než reklamace) vyřizujeme e-mailem na Veronika.platlova@seznam.cz. Odpovíme obvykle do [DOPLNÍ MAJITEL: počet pracovních dnů] pracovních dnů.</p>
+<h2>Reklamace a&nbsp;odstoupení</h2>
 <p>Na obojí máme jednoduché formuláře, nemusíte nikam psát ani se registrovat:</p>
 <ul>
-<li><a href="https://plautusius.github.io/eshop-potisky-nahled/?potisk_reklamace=1" rel="nofollow">„Reklamovat zboží“</a></li>
-<li><a href="https://plautusius.github.io/eshop-potisky-nahled/?potisk_odstoupeni=1" rel="nofollow">„Odstoupit od smlouvy“</a></li>
+<li><a href="https://plautusius.github.io/eshop-potisky-nahled/reklamace-zbozi/" rel="nofollow">„Reklamovat zboží“</a></li>
+<li><a href="https://plautusius.github.io/eshop-potisky-nahled/odstoupeni-od-smlouvy/" rel="nofollow">„Odstoupit od smlouvy“</a></li>
 </ul>
-<p>Odkazy najdete také v patičce každé stránky.</p>
+<p>Odkazy najdete také v&nbsp;patičce každé stránky.</p>
+<h2>Dohled</h2>
+<p>Nad dodržováním předpisů na ochranu spotřebitele dohlíží Česká obchodní inspekce, Inspektorát Ústecký a&nbsp;Liberecký, Prokopa Diviše 1386/6, 400 01 Ústí nad Labem, <a href="https://www.coi.cz">www.coi.cz</a>. Dozor nad živnostenským podnikáním vykonává Městský úřad Chomutov, živnostenský úřad.</p>
 </div>
 	</div>
 	
@@ -374,7 +375,7 @@ var woocommerce_params = {"ajax_url":"/wp-admin/admin-ajax.php","wc_ajax_url":"/
 <div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:44%">
 <p class="dilna-paticka-nazev wp-block-site-title"><a href="https://plautusius.github.io/eshop-potisky-nahled" target="_self" rel="home">Potisk – TESTOVACÍ OBCHOD</a></p>
 
-<p class="wp-block-paragraph">Malá rodinná dílna z&nbsp;Chomutova. Hrnky s&nbsp;vašimi fotografiemi potiskujeme jeden po druhém a&nbsp;vyrábíme až podle náhledu, který sami schválíte.</p>
+<p class="wp-block-paragraph">Malá rodinná dílna z&nbsp;Chomutova. Hrnky s&nbsp;vašimi fotografiemi potiskujeme jeden po druhém a&nbsp;výrobky s&nbsp;vašimi fotografiemi vyrábíme až podle náhledu, který sami schválíte.</p>
 
 </div>
 
@@ -433,14 +434,14 @@ var woocommerce_params = {"ajax_url":"/wp-admin/admin-ajax.php","wc_ajax_url":"/
 </div>
 
 
-<p class="alignwide dilna-paticka-spodek wp-block-paragraph">© 2026 Potisk – TESTOVACÍ OBCHOD · Vyrobeno v Chomutově</p>
+<p class="alignwide dilna-paticka-spodek wp-block-paragraph">© 2026 Potisk – TESTOVACÍ OBCHOD · Potištěno v&nbsp;Chomutově</p>
 
 </footer>
 
 
 </footer>
 </div>
-<style>.potisk-odstoupit{text-align:center;padding:14px 16px;margin:0;background:#f1f1ee;border-top:2px solid #1d1d1b;font:700 17px/1.4 system-ui,sans-serif}.potisk-odstoupit a{color:#1d1d1b;text-decoration:underline;text-underline-offset:3px}.potisk-odstoupit .potisk-oddelovac{margin:0 14px}.potisk-pravni-odkazy{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-top:8px;font:400 14px/1.6 system-ui,sans-serif}.potisk-pravni-odkazy a{white-space:nowrap;text-underline-offset:2px}</style><div class="potisk-odstoupit"><a href="https://plautusius.github.io/eshop-potisky-nahled/?potisk_odstoupeni=1" rel="nofollow">Odstoupit od smlouvy</a><span class="potisk-oddelovac" aria-hidden="true">|</span><a href="https://plautusius.github.io/eshop-potisky-nahled/?potisk_reklamace=1" rel="nofollow">Reklamovat zboží</a></div><script type="speculationrules">
+<style>.potisk-odstoupit{text-align:center;padding:14px 16px;margin:0;background:#f1f1ee;border-top:2px solid #1d1d1b;font:700 17px/1.4 system-ui,sans-serif}.potisk-odstoupit a{color:#1d1d1b;text-decoration:underline;text-underline-offset:3px}.potisk-odstoupit .potisk-oddelovac{margin:0 14px}.potisk-pravni-odkazy{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-top:8px;font:400 14px/1.6 system-ui,sans-serif}.potisk-pravni-odkazy a{white-space:nowrap;text-underline-offset:2px}</style><div class="potisk-odstoupit"><a href="https://plautusius.github.io/eshop-potisky-nahled/odstoupeni-od-smlouvy/" rel="nofollow">Odstoupit od smlouvy</a><span class="potisk-oddelovac" aria-hidden="true">|</span><a href="https://plautusius.github.io/eshop-potisky-nahled/reklamace-zbozi/" rel="nofollow">Reklamovat zboží</a></div><script type="speculationrules">
 {"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/potisk-dilna/*","/wp-content/themes/twentytwentyfive/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
 </script>
 <script data-wp-router-options="{&quot;loadOnClientNavigation&quot;:true}" fetchpriority="low" id="@wordpress/block-library/navigation/view-js-module" src="https://plautusius.github.io/eshop-potisky-nahled/wp-includes/js/dist/script-modules/block-library/navigation/view.min.js" type="module"></script>

@@ -11,7 +11,7 @@ document.body.appendChild(o);o.querySelector('button').onclick=function(){o.styl
 function ukaz(e){e.preventDefault();e.stopPropagation();o.style.display='flex'}
 document.addEventListener('submit',ukaz,true);
 document.addEventListener('click',function(e){var a=e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'';
-if(/add-to-cart|\/kosik|\/pokladna|\/muj-ucet|\/odstoupeni/.test(h)||a.matches('.single_add_to_cart_button,.wc-block-mini-cart__button,.wp-block-woocommerce-customer-account a'))ukaz(e)},true);
+if(/add-to-cart|\/pokladna/.test(h)||a.matches('.single_add_to_cart_button,.wc-block-mini-cart__button,.checkout-button'))ukaz(e)},true);
 document.querySelectorAll('input[type=file]').forEach(function(i){i.addEventListener('click',ukaz,true)})});</script>
 
 	<meta charset="UTF-8" />
@@ -322,10 +322,14 @@ var woocommerce_params = {"ajax_url":"/wp-admin/admin-ajax.php","wc_ajax_url":"/
 	<div class="wp-block-group alignfull has-global-padding is-layout-constrained wp-block-group-is-layout-constrained" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
 		
 		<h1 class="wp-block-post-title">Ochrana osobních údajů</h1>
-		<div class="entry-content alignfull wp-block-post-content has-global-padding is-layout-constrained wp-block-post-content-is-layout-constrained"><div class="potisk-navrh" role="note" style="border:3px solid #b00020;background:#fde8e8;color:#5c0010;padding:12px 16px;margin:0 0 20px;border-radius:6px;font-weight:700">NÁVRH ze dne 30. 11. 2026 – text nebyl právně posouzen. Před zveřejněním ho musí schválit majitel (ideálně advokát).</div>
+		<div class="entry-content alignfull wp-block-post-content has-global-padding is-layout-constrained wp-block-post-content-is-layout-constrained"><div class="potisk-navrh" role="note" style="border:3px solid #b00020;background:#fde8e8;color:#5c0010;padding:12px 16px;margin:0 0 20px;border-radius:6px;font-weight:700">NÁVRH ze dne 1. 12. 2026 – text nebyl právně posouzen. Před zveřejněním ho musí schválit majitel (ideálně advokát).</div>
 <h2>Kdo vaše údaje zpracovává (správce)</h2>
-<p>Vlastislav Platl, IČO 76644049, Kamenný vrch 5272, 430 04 Chomutov, e-mail Veronika.platlova@seznam.cz.</p>
-<h2>Jaké údaje a proč</h2>
+<p>Vlastislav Platl, IČO 76644049, Kamenný vrch 5272, 430 04 Chomutov, e-mail Veronika.platlova@seznam.cz, telefon 725 342 850. Na tento e-mail se obracejte i&nbsp;s&nbsp;žádostmi o&nbsp;osobní údaje.</p>
+<p>Schránku za správce spravuje pověřená osoba z&nbsp;rodiny provozovatele, která jedná jen na jeho pokyn a&nbsp;je vázána mlčenlivostí. [DOPLNÍ MAJITEL: potvrďte tento údaj, nebo uveďte vlastní pracovní adresu]</p>
+<div style="border:2px solid #444;padding:12px 16px;border-radius:6px;margin:16px 0">
+<p><strong>Právo vznést námitku.</strong> Proti zpracování, které děláme na základě oprávněného zájmu (viz tabulka), můžete kdykoli vznést námitku, stačí e-mail na Veronika.platlova@seznam.cz. Údaje pak přestaneme zpracovávat, ledaže prokážeme závažné oprávněné důvody, které převažují nad vašimi zájmy, nebo je potřebujeme k&nbsp;určení, výkonu či obhajobě právních nároků.</p>
+</div>
+<h2>Jaké údaje a&nbsp;proč</h2>
 <table>
 <thead>
 <tr>
@@ -336,64 +340,110 @@ var woocommerce_params = {"ajax_url":"/wp-admin/admin-ajax.php","wc_ajax_url":"/
 </thead>
 <tbody>
 <tr>
-<td>Jméno, adresa, e-mail, telefon, obsah objednávky</td>
-<td>Vyřízení a doručení objednávky, komunikace s vámi</td>
+<td>Jméno, adresa, e-mail, telefon, obsah objednávky, vaše poznámka k&nbsp;objednávce</td>
+<td>Vyřízení a&nbsp;doručení objednávky, komunikace s&nbsp;vámi</td>
 <td>Plnění smlouvy – čl. 6 odst. 1 písm. b) GDPR</td>
 </tr>
 <tr>
-<td>Vaše fotky, texty na výrobek, náhledy a tiskové soubory</td>
-<td>Výroba objednaného výrobku a korektura</td>
+<td>Vaše fotky, texty na výrobek, popis zadání a&nbsp;přání k&nbsp;úpravě, náhledy a&nbsp;tiskové soubory</td>
+<td>Výroba objednaného výrobku a&nbsp;korektura</td>
 <td>Plnění smlouvy – čl. 6 odst. 1 písm. b) GDPR</td>
 </tr>
 <tr>
-<td>Údaje o objednávce a platbě v účetnictví</td>
-<td>Účetní a daňové povinnosti</td>
-<td>Právní povinnost – čl. 6 odst. 1 písm. c) GDPR [OVĚŘÍ ÚČETNÍ: délka]</td>
+<td>Doklady o&nbsp;prodeji a&nbsp;údaje v&nbsp;nich (jméno, adresa, položky, platba)</td>
+<td>Daňové povinnosti</td>
+<td>Právní povinnost – čl. 6 odst. 1 písm. c) GDPR</td>
 </tr>
 <tr>
-<td>Reklamace, odstoupení, schválený náhled, fotky vad</td>
-<td>Vyřízení reklamace a odstoupení, obrana případných nároků</td>
-<td>Právní povinnost – čl. 6 odst. 1 písm. c) GDPR a oprávněný zájem – čl. 6 odst. 1 písm. f) GDPR</td>
+<td>Reklamace a&nbsp;odstoupení (včetně fotek vad)</td>
+<td>Vyřízení reklamace a&nbsp;odstoupení</td>
+<td>Právní povinnost – čl. 6 odst. 1 písm. c) GDPR</td>
+</tr>
+<tr>
+<td>Schválený náhled a&nbsp;potvrzení, že máte právo fotku použít (čas a&nbsp;znění potvrzení)</td>
+<td>Doklad, co jste schválili; obrana pro případ, že by třetí osoba namítala porušení svých práv nebo byl spor o&nbsp;reklamaci</td>
+<td>Oprávněný zájem – čl. 6 odst. 1 písm. f) GDPR</td>
 </tr>
 <tr>
 <td>Číslo účtu zadané pro vrácení peněz</td>
-<td>Vrácení peněz</td>
-<td>Plnění smlouvy / právní povinnost [OVĚŘÍ ADVOKÁT]</td>
+<td>Vrácení peněz po odstoupení nebo reklamaci</td>
+<td>Právní povinnost – čl. 6 odst. 1 písm. c) GDPR; u&nbsp;dobrovolného vrácení plnění smlouvy – písm. b)</td>
+</tr>
+<tr>
+<td>IP adresa a&nbsp;typ prohlížeče při objednávce; záznamy serveru (IP adresa, čas, navštívená stránka); omezení počtu pokusů (otisk IP adresy)</td>
+<td>Bezpečnost webu, ochrana před zneužitím a&nbsp;podvodnými objednávkami</td>
+<td>Oprávněný zájem – čl. 6 odst. 1 písm. f) GDPR (bezpečný provoz obchodu)</td>
+</tr>
+<tr>
+<td>Záznam o&nbsp;odeslaných e-mailech (adresa příjemce, předmět, stav)</td>
+<td>Kontrola, že vám důležitý e-mail (korektura, potvrzení reklamace) opravdu odešel</td>
+<td>Oprávněný zájem – čl. 6 odst. 1 písm. f) GDPR</td>
 </tr>
 </tbody>
 </table>
-<p>Marketingový souhlas k objednávce nepotřebujete a nežádáme ho.</p>
+<p>Marketingový souhlas k&nbsp;objednávce nepotřebujete a&nbsp;nežádáme ho. Obchodní nabídky vám neposíláme.</p>
+<h2>Které údaje musíte poskytnout</h2>
+<p>Jméno, doručovací údaje a&nbsp;e-mail potřebujeme k&nbsp;uzavření a&nbsp;splnění smlouvy. Bez nich objednávku vyřídit nemůžeme. Telefon je nepovinný: použijeme ho jen tehdy, když vás potřebujeme rychle zastihnout kvůli zakázce, a&nbsp;dopravci, pokud ho pro doručení vyžaduje. [DOPLNÍ MAJITEL: předává se telefon Zásilkovně?]</p>
 <h2>Vaše fotky</h2>
 <ul>
-<li>Fotky ukládáme <strong>neveřejně</strong>, mimo veřejnou část webu. Vidí je jen obsluha dílny.</li>
-<li>Fotky ani hotové výrobky <strong>nikdy nepoužijeme k propagaci</strong> a <strong>neposíláme je do nástrojů umělé inteligence</strong> bez vašeho samostatného souhlasu.</li>
-<li>Pokud jsou na fotce jiní lidé (například děti), potvrzujete, že s potiskem souhlasí (u dětí jejich rodiče).</li>
+<li>Fotky ukládáme <strong>neveřejně</strong>, mimo veřejnou část webu. Otevírají se jen přes časově omezené podepsané odkazy a&nbsp;vidí je jen obsluha dílny. Administrace je chráněná dvoufázovým přihlášením.</li>
+<li>Vaše fotky a&nbsp;hotové výrobky nepoužíváme k&nbsp;propagaci a&nbsp;nevkládáme je do nástrojů umělé inteligence. Používáme je jen k&nbsp;výrobě vaší objednávky. Fotky nezpracováváme biometricky ani automatizovanou analýzou obsahu.</li>
+<li>Nepoužíváme automatizované rozhodování ani profilování.</li>
 </ul>
+<h2>Jste na fotce, kterou nám poslal někdo jiný?</h2>
+<p>Fotky zpracováváme jen proto, abychom vyrobili výrobek, který si zákazník objednal (oprávněný zájem zákazníka a&nbsp;náš – čl. 6 odst. 1 písm. f) GDPR). Zákazník nám potvrzuje, že osoby na fotce (u&nbsp;nezletilých jejich zákonní zástupci) s&nbsp;potiskem souhlasí. Fotku po výrobě mažeme v&nbsp;lhůtách uvedených níže. Svá práva, včetně námitky a&nbsp;výmazu, můžete uplatnit na Veronika.platlova@seznam.cz. Obchod není určen dětem mladším 15 let; fotky dětí zpracováváme jen k&nbsp;výrobě objednaného výrobku a&nbsp;mažeme je ve zkrácených lhůtách níže.</p>
 <h2>Komu údaje předáváme</h2>
+<p>Údaje předáváme jen těm, kdo je potřebují k&nbsp;vyřízení objednávky:</p>
 <ul>
-<li>Poskytovatel webhostingu: [DOPLNÍ MAJITEL: název poskytovatele hostingu]</li>
-<li>Služba pro odesílání e-mailů: [DOPLNÍ MAJITEL: název e-mailové služby]</li>
-<li>Dopravce (jen údaje potřebné k doručení): [DOPLNÍ MAJITEL: dopravci]</li>
-<li>Platební brána, až ji zavedeme: [DOPLNÍ MAJITEL: platební brána]</li>
-<li>Účetní: [DOPLNÍ MAJITEL: účetní / účetní kancelář]</li>
+<li>poskytovateli webhostingu: [DOPLNÍ MAJITEL: název a&nbsp;sídlo poskytovatele hostingu, umístění serverů],</li>
+<li>poskytovateli e-mailových služeb (schránka a&nbsp;odesílání e-mailů z&nbsp;webu): [DOPLNÍ MAJITEL: název služby, např. Seznam.cz, a&nbsp;služby pro odesílání z&nbsp;webu],</li>
+<li>Zásilkovně (Packeta) – jméno, e-mail [DOPLNÍ MAJITEL: a&nbsp;telefon] kvůli doručení na výdejní místo; Zásilkovna údaje zpracovává jako samostatný správce [DOPLNÍ MAJITEL: odkaz na její zásady zpracování],</li>
+<li>účetní: [DOPLNÍ MAJITEL: jméno / účetní kancelář, nebo „nemáme“] – údaje z&nbsp;dokladů.</li>
 </ul>
-<p>Údaje nepředáváme mimo EU. [OVĚŘÍ MAJITEL: platí i u zvolených poskytovatelů]</p>
+<p>Platby přijímáme převodem; vaše banka a&nbsp;naše banka zpracovávají údaje o&nbsp;platbě jako samostatní správci. Údaje nepředáváme mimo Evropský hospodářský prostor. [DOPLNÍ MAJITEL: ověřit u&nbsp;hostingu a&nbsp;e-mailové služby]</p>
 <h2>Jak dlouho údaje uchováváme</h2>
-<table><thead><tr><th>Co</th><th>Jak dlouho</th></tr></thead><tbody><tr><td>Fotky nahrané bez dokončení objednávky</td><td>48 hodin od nahrání</td></tr><tr><td>Originály vašich fotek a tiskové soubory</td><td>90 dní od dokončení objednávky (déle jen při otevřené reklamaci nebo odstoupení)</td></tr><tr><td>Fotky u nezaplacených, neúspěšných a smazaných objednávek</td><td>60 dní od poslední změny objednávky; při trvalém smazání objednávky ihned</td></tr><tr><td>Schválený náhled (důkaz, co jste schválili) a fotky vad u reklamace</td><td>25 měsíců od dokončení objednávky / uzavření reklamace</td></tr><tr><td>Záznamy o reklamacích, odstoupení a vrácení peněz</td><td>po dobu stanovenou zákonem [OVĚŘÍ ÚČETNÍ: délka]</td></tr><tr><td>Objednávky a účetní doklady</td><td>po dobu stanovenou zákonem [OVĚŘÍ ÚČETNÍ: délka]</td></tr></tbody></table>
-<p>Údaje v účetnictví uchováváme po dobu, kterou ukládá zákon. [OVĚŘÍ ÚČETNÍ: délka]</p>
+<table><thead><tr><th>Co</th><th>Jak dlouho</th></tr></thead><tbody><tr><td>Fotky nahrané bez dokončení objednávky</td><td>48 hodin od nahrání (smažeme je při nejbližším denním úklidu, nejpozději do 3 dnů)</td></tr><tr><td>Originály vašich fotek a tiskové soubory</td><td>90 dní od dokončení objednávky (déle jen při otevřené reklamaci nebo odstoupení)</td></tr><tr><td>Fotky u nezaplacených, neúspěšných a smazaných objednávek</td><td>60 dní od poslední změny objednávky; při trvalém smazání objednávky ihned</td></tr><tr><td>Schválený náhled (důkaz, co jste schválili) a fotky vad u reklamace</td><td>25 měsíců od dokončení objednávky / uzavření reklamace</td></tr><tr><td>Záznamy o reklamacích, odstoupení a vrácení peněz</td><td>po dobu stanovenou zákonem, viz níže [DOPLNÍ MAJITEL: nastavte počet měsíců v Dílna → Nastavení]</td></tr><tr><td>Objednávky a účetní doklady</td><td>dokud neuplyne lhůta pro stanovení daně (viz níže)</td></tr></tbody></table>
+<p><strong>Doklady o&nbsp;prodeji</strong> (faktury, příjmové doklady) a&nbsp;údaje v&nbsp;nich uchováváme po dobu, po kterou je musíme mít pro daňovou kontrolu, tedy dokud neuplyne lhůta pro stanovení daně (§&nbsp;7b odst. 5 zákona o&nbsp;daních z&nbsp;příjmů a&nbsp;§&nbsp;148 daňového řádu). Obvykle jsou to 3 roky od konce lhůty pro podání daňového přiznání za daný rok, v&nbsp;zákonem stanovených případech déle, nejvýše 10 let. [OVĚŘÍ ÚČETNÍ: platí pro daňovou evidenci prodávajícího; při jiném režimu se lhůty liší] Ostatní údaje z&nbsp;objednávky (e-mail, telefon, poznámky) smažeme nebo anonymizujeme [DOPLNÍ MAJITEL: např. 3 roky] po dokončení objednávky.</p>
+<table>
+<thead>
+<tr>
+<th>Co</th>
+<th>Jak dlouho</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Záznam o&nbsp;odeslaných e-mailech</td>
+<td>90 dní</td>
+</tr>
+<tr>
+<td>Záznamy serveru</td>
+<td>[DOPLNÍ MAJITEL: podle hostingu]</td>
+</tr>
+<tr>
+<td>Zálohy webu</td>
+<td>[DOPLNÍ MAJITEL: např. 30 dní]; při obnově ze zálohy znovu smažeme vše, co už bylo smazáno</td>
+</tr>
+<tr>
+<td>E-mailová korespondence s&nbsp;vámi (včetně případných fotek poslaných e-mailem)</td>
+<td>[DOPLNÍ MAJITEL: např. 3 roky]; fotky z&nbsp;e-mailu mažeme ve stejných lhůtách jako na webu</td>
+</tr>
+</tbody>
+</table>
 <h2>Vaše práva</h2>
 <ul>
-<li>získat přístup ke svým údajům a jejich kopii,</li>
+<li>získat přístup ke svým údajům a&nbsp;jejich kopii,</li>
 <li>opravu nepřesných údajů,</li>
 <li>výmaz údajů, pokud je nemusíme uchovávat ze zákona,</li>
 <li>omezení zpracování,</li>
-<li>vznést námitku proti zpracování na základě oprávněného zájmu,</li>
+<li>vznést námitku proti zpracování na základě oprávněného zájmu (viz rámeček nahoře),</li>
 <li>přenositelnost údajů,</li>
-<li>podat stížnost u Úřadu pro ochranu osobních údajů.</li>
+<li>odvolat souhlas, pokud jsme údaje zpracovávali na jeho základě. Odvolání je stejně snadné jako udělení a&nbsp;nemá vliv na zpracování před odvoláním,</li>
+<li>podat stížnost u&nbsp;Úřadu pro ochranu osobních údajů, Pplk. Sochora 27, 170 00 Praha 7, posta@uoou.gov.cz, www.uoou.gov.cz.</li>
 </ul>
-<p><strong>Jak práva uplatnit:</strong> napište nám na Veronika.platlova@seznam.cz z e-mailu, který jste uvedli v objednávce. Odpovíme bez zbytečného odkladu. [OVĚŘÍ ADVOKÁT: zákonná lhůta pro odpověď]</p>
+<p><strong>Jak práva uplatnit:</strong> napište nám na Veronika.platlova@seznam.cz, nejlépe z&nbsp;adresy, kterou jste uvedli v&nbsp;objednávce. Pokud to nejde, ověříme vaši totožnost jinak, například číslem objednávky. Můžete také napsat poštou na adresu správce. Odpovíme bez zbytečného odkladu, nejpozději do jednoho měsíce. Ve složitých případech můžeme lhůtu prodloužit o&nbsp;další dva měsíce. O&nbsp;prodloužení a&nbsp;jeho důvodech vám dáme vědět do jednoho měsíce od obdržení žádosti.</p>
 <h2>Cookies</h2>
-<p>Používáme jen nezbytné cookies. Přehled je na stránce <a href="https://plautusius.github.io/eshop-potisky-nahled/cookies/">Cookies</a>.</p>
+<p>Používáme jen nezbytné cookies a&nbsp;úložiště. Přehled je na stránce <a href="https://plautusius.github.io/eshop-potisky-nahled/cookies/">Cookies</a>.</p>
 </div>
 	</div>
 	
@@ -422,7 +472,7 @@ var woocommerce_params = {"ajax_url":"/wp-admin/admin-ajax.php","wc_ajax_url":"/
 <div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:44%">
 <p class="dilna-paticka-nazev wp-block-site-title"><a href="https://plautusius.github.io/eshop-potisky-nahled" target="_self" rel="home">Potisk – TESTOVACÍ OBCHOD</a></p>
 
-<p class="wp-block-paragraph">Malá rodinná dílna z&nbsp;Chomutova. Hrnky s&nbsp;vašimi fotografiemi potiskujeme jeden po druhém a&nbsp;vyrábíme až podle náhledu, který sami schválíte.</p>
+<p class="wp-block-paragraph">Malá rodinná dílna z&nbsp;Chomutova. Hrnky s&nbsp;vašimi fotografiemi potiskujeme jeden po druhém a&nbsp;výrobky s&nbsp;vašimi fotografiemi vyrábíme až podle náhledu, který sami schválíte.</p>
 
 </div>
 
@@ -481,14 +531,14 @@ var woocommerce_params = {"ajax_url":"/wp-admin/admin-ajax.php","wc_ajax_url":"/
 </div>
 
 
-<p class="alignwide dilna-paticka-spodek wp-block-paragraph">© 2026 Potisk – TESTOVACÍ OBCHOD · Vyrobeno v Chomutově</p>
+<p class="alignwide dilna-paticka-spodek wp-block-paragraph">© 2026 Potisk – TESTOVACÍ OBCHOD · Potištěno v&nbsp;Chomutově</p>
 
 </footer>
 
 
 </footer>
 </div>
-<style>.potisk-odstoupit{text-align:center;padding:14px 16px;margin:0;background:#f1f1ee;border-top:2px solid #1d1d1b;font:700 17px/1.4 system-ui,sans-serif}.potisk-odstoupit a{color:#1d1d1b;text-decoration:underline;text-underline-offset:3px}.potisk-odstoupit .potisk-oddelovac{margin:0 14px}.potisk-pravni-odkazy{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-top:8px;font:400 14px/1.6 system-ui,sans-serif}.potisk-pravni-odkazy a{white-space:nowrap;text-underline-offset:2px}</style><div class="potisk-odstoupit"><a href="https://plautusius.github.io/eshop-potisky-nahled/?potisk_odstoupeni=1" rel="nofollow">Odstoupit od smlouvy</a><span class="potisk-oddelovac" aria-hidden="true">|</span><a href="https://plautusius.github.io/eshop-potisky-nahled/?potisk_reklamace=1" rel="nofollow">Reklamovat zboží</a></div><script type="speculationrules">
+<style>.potisk-odstoupit{text-align:center;padding:14px 16px;margin:0;background:#f1f1ee;border-top:2px solid #1d1d1b;font:700 17px/1.4 system-ui,sans-serif}.potisk-odstoupit a{color:#1d1d1b;text-decoration:underline;text-underline-offset:3px}.potisk-odstoupit .potisk-oddelovac{margin:0 14px}.potisk-pravni-odkazy{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-top:8px;font:400 14px/1.6 system-ui,sans-serif}.potisk-pravni-odkazy a{white-space:nowrap;text-underline-offset:2px}</style><div class="potisk-odstoupit"><a href="https://plautusius.github.io/eshop-potisky-nahled/odstoupeni-od-smlouvy/" rel="nofollow">Odstoupit od smlouvy</a><span class="potisk-oddelovac" aria-hidden="true">|</span><a href="https://plautusius.github.io/eshop-potisky-nahled/reklamace-zbozi/" rel="nofollow">Reklamovat zboží</a></div><script type="speculationrules">
 {"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/potisk-dilna/*","/wp-content/themes/twentytwentyfive/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
 </script>
 <script data-wp-router-options="{&quot;loadOnClientNavigation&quot;:true}" fetchpriority="low" id="@wordpress/block-library/navigation/view-js-module" src="https://plautusius.github.io/eshop-potisky-nahled/wp-includes/js/dist/script-modules/block-library/navigation/view.min.js" type="module"></script>

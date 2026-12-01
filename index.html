@@ -11,7 +11,7 @@ document.body.appendChild(o);o.querySelector('button').onclick=function(){o.styl
 function ukaz(e){e.preventDefault();e.stopPropagation();o.style.display='flex'}
 document.addEventListener('submit',ukaz,true);
 document.addEventListener('click',function(e){var a=e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'';
-if(/add-to-cart|\/kosik|\/pokladna|\/muj-ucet|\/odstoupeni/.test(h)||a.matches('.single_add_to_cart_button,.wc-block-mini-cart__button,.wp-block-woocommerce-customer-account a'))ukaz(e)},true);
+if(/add-to-cart|\/pokladna/.test(h)||a.matches('.single_add_to_cart_button,.wc-block-mini-cart__button,.checkout-button'))ukaz(e)},true);
 document.querySelectorAll('input[type=file]').forEach(function(i){i.addEventListener('click',ukaz,true)})});</script>
 
 	<meta charset="UTF-8" />
@@ -341,7 +341,7 @@ var woocommerce_params = {"ajax_url":"/wp-admin/admin-ajax.php","wc_ajax_url":"/
 
 
 <dl class="dilna-fakta">
-<div><dt>Cena</dt><dd>od 299&nbsp;&#075;&#269;</dd></div><div><dt>Náhled</dt><dd>před výrobou zdarma</dd></div>
+<div><dt>Cena</dt><dd>od 299&nbsp;&#075;&#269;</dd></div><div><dt>Náhled</dt><dd>před výrobou, v&nbsp;ceně výrobku</dd></div>
 <div><dt>Odeslání</dt><dd>odhad 4. 12.</dd></div></dl>
 
 </div>
@@ -362,9 +362,9 @@ var woocommerce_params = {"ajax_url":"/wp-admin/admin-ajax.php","wc_ajax_url":"/
 <div class="wp-block-group alignfull dilna-pas has-global-padding is-layout-constrained wp-block-group-is-layout-constrained">
 
 <ul class="dilna-pas-seznam alignwide">
-<li><span class="dilna-pas-cislo">i.</span>Náhled ke schválení před každou výrobou</li>
-<li><span class="dilna-pas-cislo">ii.</span>Vyrábíme až po vašem souhlasu</li>
-<li><span class="dilna-pas-cislo">iii.</span>Termín odeslání víte předem</li>
+<li><span class="dilna-pas-cislo">i.</span>Náhled ke schválení u&nbsp;každého výrobku s&nbsp;vaší fotkou</li>
+<li><span class="dilna-pas-cislo">ii.</span>Výrobek s&nbsp;vaší fotkou vyrobíme až po vašem souhlasu</li>
+<li><span class="dilna-pas-cislo">iii.</span>Předpokládaný den odeslání hrnku vidíte předem</li>
 </ul>
 
 </div>
@@ -426,7 +426,7 @@ var woocommerce_params = {"ajax_url":"/wp-admin/admin-ajax.php","wc_ajax_url":"/
 <a class="dilna-hlavni-vyrobek alignwide" href="https://plautusius.github.io/eshop-potisky-nahled/produkt/fotohrnek-bily-330-ml/">
   <span class="dilna-hlavni-vyrobek-obr"><img src="https://plautusius.github.io/eshop-potisky-nahled/wp-content/themes/potisk-dilna/assets/img/uvod-dvojice.jpg" alt="Dva bílé hrnky s potiskem krajiny" width="1600" height="1200" loading="lazy"></span>
   <span class="dilna-hlavni-vyrobek-text">
-    <span class="dilna-stitek">Nejoblíbenější</span>
+    <span class="dilna-stitek">Náš hlavní výrobek</span>
     <span class="dilna-hlavni-vyrobek-nazev">Fotohrnek s&nbsp;vlastní fotografií</span>
     <span class="dilna-hlavni-vyrobek-popis">Bílý keramický hrnek 330 ml. Jedna fotka kolem dokola, stejná z&nbsp;obou stran, nebo dvě různé.</span>
     <span class="dilna-hlavni-vyrobek-cena">299&nbsp;&#075;&#269;</span>    <span class="dilna-odkaz-sipka dilna-odkaz-sipka--span">Navrhnout hrnek</span>
@@ -440,9 +440,9 @@ var woocommerce_params = {"ajax_url":"/wp-admin/admin-ajax.php","wc_ajax_url":"/
 			</span>
 </li>
 <li class="product type-product post-1921 status-publish instock product_cat-hrnky product_cat-pro-rodinu has-post-thumbnail purchasable product-type-simple">
-	<a href="https://plautusius.github.io/eshop-potisky-nahled/produkt/hrnek-babicka-limitovana-edice/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link"><img width="300" height="300" src="https://plautusius.github.io/eshop-potisky-nahled/wp-content/uploads/2026/12/babicka-limitovana-300x300.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Hrnek – Babička, limitovaná edice" decoding="async" loading="lazy" srcset="https://plautusius.github.io/eshop-potisky-nahled/wp-content/uploads/2026/12/babicka-limitovana-300x300.jpg 300w, https://plautusius.github.io/eshop-potisky-nahled/wp-content/uploads/2026/12/babicka-limitovana-1024x1024.jpg 1024w, https://plautusius.github.io/eshop-potisky-nahled/wp-content/uploads/2026/12/babicka-limitovana-150x150.jpg 150w, https://plautusius.github.io/eshop-potisky-nahled/wp-content/uploads/2026/12/babicka-limitovana-768x768.jpg 768w, https://plautusius.github.io/eshop-potisky-nahled/wp-content/uploads/2026/12/babicka-limitovana-600x600.jpg 600w, https://plautusius.github.io/eshop-potisky-nahled/wp-content/uploads/2026/12/babicka-limitovana-100x100.jpg 100w, https://plautusius.github.io/eshop-potisky-nahled/wp-content/uploads/2026/12/babicka-limitovana.jpg 1200w" sizes="auto, (max-width: 300px) 100vw, 300px" /><h2 class="woocommerce-loop-product__title">Hrnek – Babička, limitovaná edice</h2>
+	<a href="https://plautusius.github.io/eshop-potisky-nahled/produkt/hrnek-babicka-limitovana-edice/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link"><img width="300" height="300" src="https://plautusius.github.io/eshop-potisky-nahled/wp-content/uploads/2026/12/babicka-limitovana-300x300.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Hrnek s nápisem „Babička – limitovaná edice“" decoding="async" loading="lazy" srcset="https://plautusius.github.io/eshop-potisky-nahled/wp-content/uploads/2026/12/babicka-limitovana-300x300.jpg 300w, https://plautusius.github.io/eshop-potisky-nahled/wp-content/uploads/2026/12/babicka-limitovana-1024x1024.jpg 1024w, https://plautusius.github.io/eshop-potisky-nahled/wp-content/uploads/2026/12/babicka-limitovana-150x150.jpg 150w, https://plautusius.github.io/eshop-potisky-nahled/wp-content/uploads/2026/12/babicka-limitovana-768x768.jpg 768w, https://plautusius.github.io/eshop-potisky-nahled/wp-content/uploads/2026/12/babicka-limitovana-600x600.jpg 600w, https://plautusius.github.io/eshop-potisky-nahled/wp-content/uploads/2026/12/babicka-limitovana-100x100.jpg 100w, https://plautusius.github.io/eshop-potisky-nahled/wp-content/uploads/2026/12/babicka-limitovana.jpg 1200w" sizes="auto, (max-width: 300px) 100vw, 300px" /><h2 class="woocommerce-loop-product__title">Hrnek s nápisem „Babička – limitovaná edice“</h2>
 	<span class="price"><span class="woocommerce-Price-amount amount"><bdi>249&nbsp;<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&#75;&#269;</span></bdi></span></span>
-</a><a href="/?add-to-cart=1921" aria-describedby="woocommerce_loop_add_to_cart_link_describedby_1921" data-quantity="1" class="button wp-element-button product_type_simple add_to_cart_button ajax_add_to_cart" data-product_id="1921" data-product_sku="" aria-label="Přidat do košíku: &ldquo;Hrnek – Babička, limitovaná edice&rdquo;" rel="nofollow" data-success_message="&ldquo;Hrnek – Babička, limitovaná edice&rdquo; byl přidán do košíku" role="button">Přidat do košíku</a>	<span id="woocommerce_loop_add_to_cart_link_describedby_1921" class="screen-reader-text">
+</a><a href="/?add-to-cart=1921" aria-describedby="woocommerce_loop_add_to_cart_link_describedby_1921" data-quantity="1" class="button wp-element-button product_type_simple add_to_cart_button ajax_add_to_cart" data-product_id="1921" data-product_sku="" aria-label="Přidat do košíku: &ldquo;Hrnek s nápisem „Babička – limitovaná edice“&rdquo;" rel="nofollow" data-success_message="&ldquo;Hrnek s nápisem „Babička – limitovaná edice“&rdquo; byl přidán do košíku" role="button">Přidat do košíku</a>	<span id="woocommerce_loop_add_to_cart_link_describedby_1921" class="screen-reader-text">
 			</span>
 </li>
 <li class="product type-product post-30 status-publish last instock product_cat-drobne-darky has-post-thumbnail purchasable product-type-simple">
@@ -498,7 +498,7 @@ var woocommerce_params = {"ajax_url":"/wp-admin/admin-ajax.php","wc_ajax_url":"/
 <h2 class="wp-block-heading">Fotku za vás <em>vyladíme</em></h2>
 
 
-<p class="wp-block-paragraph">Většina fotografií je v&nbsp;pořádku tak, jak je – stačí je nahrát. Umístění na hrnek připravíme a&nbsp;před výrobou ho uvidíte v&nbsp;náhledu. Opravu chyby na naší straně děláme vždy zdarma.</p>
+<p class="wp-block-paragraph">Většina fotografií je v&nbsp;pořádku tak, jak je – stačí je nahrát. Umístění na hrnek připravíme a&nbsp;před výrobou ho uvidíte v&nbsp;náhledu. Chybu na naší straně v&nbsp;náhledu opravíme bez příplatku.</p>
 
 
 <p class="wp-block-paragraph">Pokud chcete fotku <strong>upravit podle svého přání</strong> – zesvětlit tmavý snímek, vyrovnat barvy nebo odstranit rušivý detail – uděláme to za příplatek. Cenu uvidíte předem a&nbsp;bez vašeho souhlasu nic neúčtujeme.</p>
@@ -516,7 +516,7 @@ var woocommerce_params = {"ajax_url":"/wp-admin/admin-ajax.php","wc_ajax_url":"/
 <p class="dilna-stitek wp-block-paragraph">Náš přístup</p>
 
 
-<p class="dilna-manifest-text wp-block-paragraph">Jsme malá rodinná dílna, ne továrna. Každý hrnek prochází rukama – od kontroly fotografie přes tisk až po balení. A&nbsp;vyrábíme ho teprve tehdy, když jste si <em>jistí</em>, že je přesně takový, jaký má být.</p>
+<p class="dilna-manifest-text wp-block-paragraph">Jsme malá rodinná dílna, ne továrna. Každý hrnek prochází rukama – od kontroly fotografie přes tisk až po balení. A&nbsp;hrnek s&nbsp;vaší fotografií vyrábíme teprve tehdy, když jste si <em>jistí</em>, že je přesně takový, jaký má být.</p>
 
 </div>
 
@@ -543,14 +543,14 @@ var woocommerce_params = {"ajax_url":"/wp-admin/admin-ajax.php","wc_ajax_url":"/
 
 <details class="wp-block-details dilna-otazka is-layout-flow wp-block-details-is-layout-flow"><summary>Kdy hrnek dostanu?</summary>
 
-<p class="wp-block-paragraph">Předpokládaný den odeslání vidíte přímo u&nbsp;výrobku – počítáme ho podle aktuálního vytížení dílny. Výroba začíná ve chvíli, kdy je objednávka zaplacená a&nbsp;náhled schválený.</p>
+<p class="wp-block-paragraph">Předpokládaný den odeslání vidíte přímo u&nbsp;výrobku – počítáme ho podle aktuálního vytížení dílny. U&nbsp;hrnku s&nbsp;vaší fotkou začíná výroba ve chvíli, kdy je objednávka zaplacená a&nbsp;náhled schválený; hrnky s&nbsp;hotovým motivem vyrábíme hned po zaplacení.</p>
 
 </details>
 
 
 <details class="wp-block-details dilna-otazka is-layout-flow wp-block-details-is-layout-flow"><summary>Co když se mi náhled nebude líbit?</summary>
 
-<p class="wp-block-paragraph">Napíšete nám, co změnit, a&nbsp;připravíme nový náhled. Chybu na naší straně opravíme vždy zdarma. Pokud by další změny na vaše přání byly zpoplatněné, předem vám to řekneme.</p>
+<p class="wp-block-paragraph">Napíšete nám, co změnit, a&nbsp;připravíme nový náhled. Chybu na naší straně opravíme bez příplatku. Pokud by další změny na vaše přání byly zpoplatněné, předem vám to řekneme.</p>
 
 </details>
 
@@ -564,7 +564,7 @@ var woocommerce_params = {"ajax_url":"/wp-admin/admin-ajax.php","wc_ajax_url":"/
 
 <details class="wp-block-details dilna-otazka is-layout-flow wp-block-details-is-layout-flow"><summary>Můžu objednávku zrušit?</summary>
 
-<p class="wp-block-paragraph">Hrnek s vaší fotografií vyrábíme na zakázku přesně podle vašeho přání, proto u něj zákon nedává právo odstoupit od smlouvy do 14 dnů. Podrobnosti najdete na stránce <a href="https://plautusius.github.io/eshop-potisky-nahled/reklamace-a-odstoupeni/">Reklamace a odstoupení</a>.</p>
+<p class="wp-block-paragraph">Hrnek s vaší fotografií vyrábíme na zakázku přesně podle vašeho přání, proto u něj zákon nedává právo odstoupit od smlouvy do 14 dnů. Hrnek s&nbsp;hotovým motivem z&nbsp;naší nabídky vrátit lze. Podrobnosti najdete na stránce <a href="https://plautusius.github.io/eshop-potisky-nahled/reklamace-a-odstoupeni/">Reklamace a odstoupení</a>.</p>
 
 </details>
 
@@ -602,7 +602,7 @@ var woocommerce_params = {"ajax_url":"/wp-admin/admin-ajax.php","wc_ajax_url":"/
 <div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:44%">
 <p class="dilna-paticka-nazev wp-block-site-title"><a href="https://plautusius.github.io/eshop-potisky-nahled" target="_self" rel="home" aria-current="page">Potisk – TESTOVACÍ OBCHOD</a></p>
 
-<p class="wp-block-paragraph">Malá rodinná dílna z&nbsp;Chomutova. Hrnky s&nbsp;vašimi fotografiemi potiskujeme jeden po druhém a&nbsp;vyrábíme až podle náhledu, který sami schválíte.</p>
+<p class="wp-block-paragraph">Malá rodinná dílna z&nbsp;Chomutova. Hrnky s&nbsp;vašimi fotografiemi potiskujeme jeden po druhém a&nbsp;výrobky s&nbsp;vašimi fotografiemi vyrábíme až podle náhledu, který sami schválíte.</p>
 
 </div>
 
@@ -661,14 +661,14 @@ var woocommerce_params = {"ajax_url":"/wp-admin/admin-ajax.php","wc_ajax_url":"/
 </div>
 
 
-<p class="alignwide dilna-paticka-spodek wp-block-paragraph">© 2026 Potisk – TESTOVACÍ OBCHOD · Vyrobeno v Chomutově</p>
+<p class="alignwide dilna-paticka-spodek wp-block-paragraph">© 2026 Potisk – TESTOVACÍ OBCHOD · Potištěno v&nbsp;Chomutově</p>
 
 </footer>
 
 
 </div>
 </div>
-<style>.potisk-odstoupit{text-align:center;padding:14px 16px;margin:0;background:#f1f1ee;border-top:2px solid #1d1d1b;font:700 17px/1.4 system-ui,sans-serif}.potisk-odstoupit a{color:#1d1d1b;text-decoration:underline;text-underline-offset:3px}.potisk-odstoupit .potisk-oddelovac{margin:0 14px}.potisk-pravni-odkazy{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-top:8px;font:400 14px/1.6 system-ui,sans-serif}.potisk-pravni-odkazy a{white-space:nowrap;text-underline-offset:2px}</style><div class="potisk-odstoupit"><a href="https://plautusius.github.io/eshop-potisky-nahled/?potisk_odstoupeni=1" rel="nofollow">Odstoupit od smlouvy</a><span class="potisk-oddelovac" aria-hidden="true">|</span><a href="https://plautusius.github.io/eshop-potisky-nahled/?potisk_reklamace=1" rel="nofollow">Reklamovat zboží</a></div><script type="speculationrules">
+<style>.potisk-odstoupit{text-align:center;padding:14px 16px;margin:0;background:#f1f1ee;border-top:2px solid #1d1d1b;font:700 17px/1.4 system-ui,sans-serif}.potisk-odstoupit a{color:#1d1d1b;text-decoration:underline;text-underline-offset:3px}.potisk-odstoupit .potisk-oddelovac{margin:0 14px}.potisk-pravni-odkazy{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-top:8px;font:400 14px/1.6 system-ui,sans-serif}.potisk-pravni-odkazy a{white-space:nowrap;text-underline-offset:2px}</style><div class="potisk-odstoupit"><a href="https://plautusius.github.io/eshop-potisky-nahled/odstoupeni-od-smlouvy/" rel="nofollow">Odstoupit od smlouvy</a><span class="potisk-oddelovac" aria-hidden="true">|</span><a href="https://plautusius.github.io/eshop-potisky-nahled/reklamace-zbozi/" rel="nofollow">Reklamovat zboží</a></div><script type="speculationrules">
 {"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/potisk-dilna/*","/wp-content/themes/twentytwentyfive/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
 </script>
 <script data-wp-router-options="{&quot;loadOnClientNavigation&quot;:true}" fetchpriority="low" id="@wordpress/block-library/navigation/view-js-module" src="https://plautusius.github.io/eshop-potisky-nahled/wp-includes/js/dist/script-modules/block-library/navigation/view.min.js" type="module"></script>

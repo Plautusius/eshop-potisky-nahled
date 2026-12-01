@@ -11,7 +11,7 @@ document.body.appendChild(o);o.querySelector('button').onclick=function(){o.styl
 function ukaz(e){e.preventDefault();e.stopPropagation();o.style.display='flex'}
 document.addEventListener('submit',ukaz,true);
 document.addEventListener('click',function(e){var a=e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'';
-if(/add-to-cart|\/kosik|\/pokladna|\/muj-ucet|\/odstoupeni/.test(h)||a.matches('.single_add_to_cart_button,.wc-block-mini-cart__button,.wp-block-woocommerce-customer-account a'))ukaz(e)},true);
+if(/add-to-cart|\/pokladna/.test(h)||a.matches('.single_add_to_cart_button,.wc-block-mini-cart__button,.checkout-button'))ukaz(e)},true);
 document.querySelectorAll('input[type=file]').forEach(function(i){i.addEventListener('click',ukaz,true)})});</script>
 
 	<meta charset="UTF-8" />
@@ -322,60 +322,65 @@ var woocommerce_params = {"ajax_url":"/wp-admin/admin-ajax.php","wc_ajax_url":"/
 	<div class="wp-block-group alignfull has-global-padding is-layout-constrained wp-block-group-is-layout-constrained" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
 		
 		<h1 class="wp-block-post-title">Reklamace a odstoupení</h1>
-		<div class="entry-content alignfull wp-block-post-content has-global-padding is-layout-constrained wp-block-post-content-is-layout-constrained"><div class="potisk-navrh" role="note" style="border:3px solid #b00020;background:#fde8e8;color:#5c0010;padding:12px 16px;margin:0 0 20px;border-radius:6px;font-weight:700">NÁVRH ze dne 30. 11. 2026 – text nebyl právně posouzen. Před zveřejněním ho musí schválit majitel (ideálně advokát).</div>
+		<div class="entry-content alignfull wp-block-post-content has-global-padding is-layout-constrained wp-block-post-content-is-layout-constrained"><div class="potisk-navrh" role="note" style="border:3px solid #b00020;background:#fde8e8;color:#5c0010;padding:12px 16px;margin:0 0 20px;border-radius:6px;font-weight:700">NÁVRH ze dne 1. 12. 2026 – text nebyl právně posouzen. Před zveřejněním ho musí schválit majitel (ideálně advokát).</div>
 <h2>Odstoupení od smlouvy (vrácení bez udání důvodu)</h2>
-<p>Jako spotřebitel můžete od smlouvy odstoupit <strong>do 14 dnů od převzetí zboží</strong> (§ 1829 občanského zákoníku).</p>
-<p><strong>Nejjednodušší cesta:</strong> klikněte na <a href="https://plautusius.github.io/eshop-potisky-nahled/?potisk_odstoupeni=1" rel="nofollow">„Odstoupit od smlouvy“</a> v patičce webu. Účet nepotřebujete. Vyplníte jméno, číslo objednávky a e-mail, vyberete položky a potvrdíte. Potvrzení s obsahem, datem a časem vám hned přijde e-mailem.</p>
+<p>Jako spotřebitel můžete od smlouvy odstoupit <strong>do 14 dnů od převzetí zboží</strong> (§&nbsp;1829 občanského zákoníku). Aby byla lhůta dodržena, stačí odeslat odstoupení před jejím uplynutím.</p>
+<p><strong>Nejjednodušší cesta:</strong> klikněte na <a href="https://plautusius.github.io/eshop-potisky-nahled/odstoupeni-od-smlouvy/" rel="nofollow">„Odstoupit od smlouvy“</a> v&nbsp;patičce webu. Účet nepotřebujete. Vyplníte jméno, číslo objednávky a&nbsp;e-mail, vyberete položky a&nbsp;potvrdíte. Potvrzení s&nbsp;obsahem, datem a&nbsp;časem vám hned přijde e-mailem.</p>
 <p>Můžete nám také poslat vyplněný vzorový formulář (níže) e-mailem na Veronika.platlova@seznam.cz nebo poštou na Vlastislav Platl, Kamenný vrch 5272, 430 04 Chomutov.</p>
+<h3>Právo odstoupit od smlouvy</h3>
+<p>Do 14 dnů máte právo odstoupit od této smlouvy bez udání důvodu.</p>
+<p>Lhůta pro odstoupení od smlouvy končí uplynutím 14 dnů ode dne následujícího po dni, kdy Vy nebo Vámi určená třetí osoba (jiná než dopravce) převezmete zboží. Objednáte-li více kusů zboží dodávaných samostatně, končí lhůta uplynutím 14 dnů ode dne následujícího po dni, kdy převezmete poslední kus zboží.</p>
+<p>Odstoupit od této smlouvy můžete jakýmkoli jednoznačným prohlášením adresovaným prodávajícímu (Vlastislav Platl, Kamenný vrch 5272, 430 04 Chomutov, tel. 725 342 850, e-mail Veronika.platlova@seznam.cz), například dopisem zaslaným prostřednictvím provozovatele poštovních služeb nebo prostřednictvím elektronické pošty. Můžete použít přiložený vzorový formulář pro odstoupení od smlouvy, není to však Vaší povinností. Můžete rovněž odstoupit od smlouvy online na <a href="https://plautusius.github.io/eshop-potisky-nahled/odstoupeni-od-smlouvy/" rel="nofollow">https://plautusius.github.io/eshop-potisky-nahled/odstoupeni-od-smlouvy/</a> – odkaz „Odstoupit od smlouvy“ najdete v&nbsp;patičce každé stránky našeho obchodu. Využijete-li této možnosti, bez zbytečného odkladu Vám potvrdíme přijetí prohlášení o&nbsp;odstoupení od smlouvy v&nbsp;textové podobě (například prostřednictvím elektronické pošty), včetně jeho obsahu a&nbsp;data a&nbsp;času jeho odeslání.</p>
+<p>Aby byla dodržena lhůta pro odstoupení od této smlouvy, postačuje odeslat odstoupení od smlouvy před uplynutím příslušné lhůty.</p>
+<h3>Důsledky odstoupení od smlouvy</h3>
+<p>Pokud odstoupíte od této smlouvy, vrátíme Vám bez zbytečného odkladu, nejpozději do 14 dnů ode dne, kdy nám došlo Vaše odstoupení od smlouvy, všechny peněžní prostředky, které jsme od Vás na základě smlouvy přijali, včetně nákladů na dodání (kromě dodatečných nákladů vzniklých v&nbsp;důsledku Vámi zvoleného způsobu dodání, který je jiný než námi nabízený nejlevnější způsob dodání). Pro vrácení peněžních prostředků použijeme stejný platební prostředek, který jste použil(a) pro provedení počáteční transakce, pokud jste výslovně neurčil(a) jinak. V&nbsp;žádném případě Vám tím nevzniknou další náklady. Přijaté peněžní prostředky můžeme vrátit až po obdržení vráceného zboží nebo až prokážete, že jste zboží odeslal(a) zpět, podle toho, co nastane dříve.</p>
+<p>Odstoupíte-li jen od části objednávky, vrátíme Vám cenu vrácených položek a&nbsp;náklady na dodání ve výši nejlevnějšího nabízeného způsobu dodání.</p>
+<p>Zboží bez zbytečného odkladu, nejpozději do 14 dnů ode dne, kdy došlo k&nbsp;odstoupení od této smlouvy, zašlete zpět nebo je předejte na adrese Vlastislav Platl, Kamenný vrch 5272, 430 04 Chomutov. Lhůta se považuje za zachovanou, pokud nám zboží odešlete zpět před uplynutím 14 dnů.</p>
+<p>Ponesete přímé náklady spojené s&nbsp;vrácením zboží.</p>
+<p>Odpovídáte pouze za snížení hodnoty zboží, které vzniklo v&nbsp;důsledku nakládání s&nbsp;tímto zbožím jinak, než je nutné k&nbsp;obeznámení se s&nbsp;povahou, vlastnostmi a&nbsp;funkčností zboží.</p>
 <h3>Kdy odstoupit nelze</h3>
-<ul>
-<li>U výrobků vyrobených podle vašeho zadání – tedy s <strong>vaší vlastní fotkou nebo vaším textem</strong> (§ 1837 písm. d) občanského zákoníku).</li>
-<li>Hrnek s <strong>motivem z naší nabídky</strong> (bez vlastní fotky a textu) vyloučený <strong>není</strong> – ten vrátit můžete.</li>
-<li>Když objednávka obsahuje obojí, posuzujeme každou položku zvlášť.</li>
-</ul>
-<h3>Vrácení zboží a peněz</h3>
-<ul>
-<li>Zboží nám pošlete zpět nejpozději do 14 dnů od odstoupení na adresu Vlastislav Platl, Kamenný vrch 5272, 430 04 Chomutov.</li>
-<li>Peníze vrátíme do 14 dnů od odstoupení, včetně nákladů na dodání ve výši nejlevnějšího způsobu dopravy, který nabízíme.</li>
-<li>Vrácení peněz můžeme zadržet, dokud nám zboží nedoručíte nebo neprokážete, že jste ho odeslali (§ 1832 občanského zákoníku).</li>
-<li>Náklady na poslání zboží zpět nesete vy [OVĚŘÍ ADVOKÁT].</li>
-<li>Při odstoupení jen od části objednávky: [OVĚŘÍ ADVOKÁT: vracení nákladů na dopravu].</li>
-</ul>
+<p>Od smlouvy nelze odstoupit u&nbsp;zboží vyrobeného podle Vašeho zadání, tedy upraveného podle Vašich osobních potřeb (§&nbsp;1837 písm. d) občanského zákoníku): u&nbsp;výrobků s&nbsp;Vaší vlastní fotkou nebo Vaším vlastním textem a&nbsp;u&nbsp;výrobků, jejichž návrh vyrábíme jen pro Vás podle Vašeho individuálního zadání. Hrnek s&nbsp;motivem z&nbsp;naší nabídky (bez Vaší vlastní fotky, textu a&nbsp;zadání) vrátit <strong>lze</strong> do 14 dnů. Práva z&nbsp;vadného plnění (reklamace) tím nejsou dotčena.</p>
 <h3>Vzorový formulář pro odstoupení od smlouvy</h3>
-<p><em>Vyplňte a pošlete jen tehdy, pokud nechcete použít odkaz „Odstoupit od smlouvy“. [OVĚŘÍ ADVOKÁT: znění vzoru podle platného předpisu]</em></p>
+<p><em>(Vyplňte tento formulář a&nbsp;pošlete jej zpět pouze v&nbsp;případě, že chcete odstoupit od smlouvy.)</em></p>
 <div style="border:1px solid #999;padding:12px 16px;border-radius:6px">
-<p><strong>Oznámení o odstoupení od smlouvy</strong></p>
-<p>Adresát: Vlastislav Platl, Vlastislav Platl, Kamenný vrch 5272, 430 04 Chomutov, Veronika.platlova@seznam.cz</p>
-<p>Oznamuji, že tímto odstupuji od smlouvy o nákupu tohoto zboží: ………………………………</p>
-<p>Číslo objednávky: ……………</p>
-<p>Datum objednání: …………… / datum převzetí: ……………</p>
-<p>Jméno a příjmení spotřebitele: ………………………………</p>
-<p>Adresa spotřebitele: ………………………………</p>
-<p>E-mail: ………………………………</p>
-<p>Podpis spotřebitele (jen u listinné podoby): ……………</p>
-<p>Datum: ……………</p>
+<p><strong>Odstoupení od smlouvy</strong></p>
+<p>– Adresát: Vlastislav Platl, Kamenný vrch 5272, 430 04 Chomutov, e-mail: Veronika.platlova@seznam.cz</p>
+<p>– Oznamuji/oznamujeme (*), že tímto odstupuji/odstupujeme (*) od smlouvy o&nbsp;koupi tohoto zboží: ………………………………</p>
+<p>– Číslo objednávky (nepovinné): ……………</p>
+<p>– Datum objednání (*) / datum obdržení (*): ……………</p>
+<p>– Jméno a&nbsp;příjmení spotřebitele/spotřebitelů: ………………………………</p>
+<p>– Adresa spotřebitele/spotřebitelů: ………………………………</p>
+<p>– E-mail (nepovinné, pro potvrzení přijetí): ………………………………</p>
+<p>– Datum: ……………</p>
+<p>– Podpis spotřebitele/spotřebitelů (pouze pokud je tento formulář zasílán v&nbsp;listinné podobě): ……………</p>
+<p>(*) Nehodící se škrtněte nebo údaje doplňte.</p>
 </div>
 <h2>Reklamace vad</h2>
 <ul>
-<li>Práva z vadného plnění máte <strong>i u výrobků s vaší fotkou nebo textem</strong>.</li>
-<li>Vady můžete uplatnit do <strong>24 měsíců</strong> od převzetí (§ 2165 občanského zákoníku).</li>
-<li>Reklamaci vyřídíme nejpozději <strong>do 30 dnů</strong> od jejího uplatnění. Přijetí i vyřízení vám písemně potvrdíme e-mailem (§ 19 zákona č. 634/1992 Sb., o ochraně spotřebitele).</li>
+<li>Práva z&nbsp;vadného plnění máte <strong>i&nbsp;u&nbsp;výrobků s&nbsp;vaší fotkou nebo textem</strong>.</li>
+<li>Vadu můžete vytknout (reklamovat), pokud se na zboží projeví do <strong>24 měsíců</strong> od převzetí (§&nbsp;2165 odst. 1 občanského zákoníku). Projeví-li se vada během prvního roku od převzetí, má se za to, že zboží bylo vadné už při převzetí (§&nbsp;2161 odst. 5 občanského zákoníku).</li>
+<li><strong>Co můžete požadovat:</strong> má-li zboží vadu, můžete požadovat dodání nového zboží bez vady nebo opravu, ledaže je zvolený způsob nemožný nebo ve srovnání s&nbsp;druhým nepřiměřeně nákladný (§&nbsp;2169 občanského zákoníku). Volba mezi výměnou a&nbsp;opravou je na vás. Přiměřenou slevu nebo odstoupení od smlouvy můžete požadovat, pokud jsme vadu odmítli odstranit nebo ji neodstranili v&nbsp;přiměřené době a&nbsp;bez značných obtíží pro vás, pokud se vada projeví opakovaně, pokud je vada podstatným porušením smlouvy, nebo je-li zřejmé, že vadu neodstraníme v&nbsp;přiměřené době nebo bez značných obtíží pro vás (§&nbsp;2171 odst. 1). Pro nevýznamnou vadu od smlouvy odstoupit nelze (§&nbsp;2171 odst. 3). Nevyřídíme-li reklamaci do 30 dnů, můžete od smlouvy odstoupit nebo požadovat přiměřenou slevu (§&nbsp;19 odst. 4 zákona o&nbsp;ochraně spotřebitele).</li>
+<li>Reklamaci vyřídíme nejpozději <strong>do 30 dnů</strong> od jejího uplatnění, včetně odstranění vady. Přijetí i&nbsp;vyřízení vám písemně potvrdíme e-mailem (§&nbsp;19 zákona č. 634/1992 Sb., o&nbsp;ochraně spotřebitele).</li>
 </ul>
+<p>[PŘIPRAVIT DO 1. 1. 2027: harmonizované oznámení o&nbsp;zákonné odpovědnosti za vady podle prováděcího nařízení (EU) 2025/1960]</p>
 <h3>Jak reklamovat</h3>
 <ol>
-<li>Klikněte na <a href="https://plautusius.github.io/eshop-potisky-nahled/?potisk_reklamace=1" rel="nofollow">„Reklamovat zboží“</a> v patičce webu. Účet nepotřebujete.</li>
-<li>Vyberte položku, popište vadu a zvolte, jak ji chcete vyřešit. Můžete přiložit až 3 fotky.</li>
-<li>Hned dostanete potvrzení s číslem reklamace a lhůtou.</li>
-<li>Zboží nám pošlete na Vlastislav Platl, Kamenný vrch 5272, 430 04 Chomutov, pokud vás o to požádáme.</li>
+<li>Klikněte na <a href="https://plautusius.github.io/eshop-potisky-nahled/reklamace-zbozi/" rel="nofollow">„Reklamovat zboží“</a> v&nbsp;patičce webu. Účet nepotřebujete.</li>
+<li>Vyberte položku, popište vadu a&nbsp;zvolte, jak ji chcete vyřešit. Můžete přiložit až 3 fotky.</li>
+<li>Hned dostanete potvrzení s&nbsp;číslem reklamace a&nbsp;lhůtou.</li>
+<li>Zboží nám pošlete na Vlastislav Platl, Kamenný vrch 5272, 430 04 Chomutov, pokud vás o&nbsp;to požádáme. Náklady na zaslání zboží k&nbsp;oprávněné reklamaci vám uhradíme.</li>
 </ol>
 <h3>Dobré vědět</h3>
 <ul>
-<li><strong>Barvy:</strong> každý displej ukazuje barvy jinak. Neslibujeme, že barva tisku bude přesně stejná jako na vaší obrazovce.</li>
-<li><strong>Poškození při přepravě:</strong> zásilku zkontrolujte při převzetí. Poškozený obal sepište s dopravcem, vyfoťte ho a uschovejte.</li>
-<li><strong>Výrobek jiný než schválený náhled</strong> (například překlep, který v náhledu nebyl, nebo špatný tisk) je vada.</li>
+<li><strong>Barvy:</strong> každý displej zobrazuje barvy trochu jinak, proto se odstín tisku může mírně lišit od toho, co vidíte na obrazovce. Výrazná barevná odchylka nebo špatný tisk je vada a&nbsp;můžete ji reklamovat.</li>
+<li><strong>Poškození při přepravě:</strong> zásilku zkontrolujte při převzetí. Poškozený obal sepište s&nbsp;dopravcem, vyfoťte ho a&nbsp;uschovejte. Pomůže nám to vyřídit škodu s&nbsp;dopravcem. Pokud poškození nesepíšete, o&nbsp;svá práva z&nbsp;vadného plnění nepřicházíte.</li>
+<li><strong>Výrobek jiný než schválený náhled</strong> (například překlep, který v&nbsp;náhledu nebyl, nebo špatný tisk) je vada.</li>
 </ul>
-<h2>Mimosoudní řešení sporů</h2>
+<h2>Mimosoudní řešení sporů a&nbsp;dohled</h2>
+<p>Pokud se spolu nedohodneme, můžete se jako spotřebitel obrátit na subjekt mimosoudního řešení spotřebitelských sporů, kterým je Česká obchodní inspekce:</p>
 <p>Česká obchodní inspekce, Ústřední inspektorát – oddělení ADR<br />Gorazdova 1969/24, 120 00 Praha 2<br />E-mail: adr@coi.gov.cz<br />Web: <a href="https://coi.gov.cz/informace-o-adr/">https://coi.gov.cz/informace-o-adr/</a></p>
+<p>Návrh na mimosoudní řešení sporu lze podat nejpozději do 1 roku ode dne, kdy jste u&nbsp;nás své právo poprvé uplatnili.</p>
+<p><strong>Dohled.</strong> Nad dodržováním předpisů na ochranu spotřebitele dohlíží Česká obchodní inspekce, Inspektorát Ústecký a&nbsp;Liberecký, Prokopa Diviše 1386/6, 400 01 Ústí nad Labem, <a href="https://www.coi.cz">www.coi.cz</a>. Stížnost můžete podat i&nbsp;u&nbsp;ní. Dozor nad živnostenským podnikáním vykonává Městský úřad Chomutov, živnostenský úřad.</p>
 </div>
 	</div>
 	
@@ -404,7 +409,7 @@ var woocommerce_params = {"ajax_url":"/wp-admin/admin-ajax.php","wc_ajax_url":"/
 <div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:44%">
 <p class="dilna-paticka-nazev wp-block-site-title"><a href="https://plautusius.github.io/eshop-potisky-nahled" target="_self" rel="home">Potisk – TESTOVACÍ OBCHOD</a></p>
 
-<p class="wp-block-paragraph">Malá rodinná dílna z&nbsp;Chomutova. Hrnky s&nbsp;vašimi fotografiemi potiskujeme jeden po druhém a&nbsp;vyrábíme až podle náhledu, který sami schválíte.</p>
+<p class="wp-block-paragraph">Malá rodinná dílna z&nbsp;Chomutova. Hrnky s&nbsp;vašimi fotografiemi potiskujeme jeden po druhém a&nbsp;výrobky s&nbsp;vašimi fotografiemi vyrábíme až podle náhledu, který sami schválíte.</p>
 
 </div>
 
@@ -463,14 +468,14 @@ var woocommerce_params = {"ajax_url":"/wp-admin/admin-ajax.php","wc_ajax_url":"/
 </div>
 
 
-<p class="alignwide dilna-paticka-spodek wp-block-paragraph">© 2026 Potisk – TESTOVACÍ OBCHOD · Vyrobeno v Chomutově</p>
+<p class="alignwide dilna-paticka-spodek wp-block-paragraph">© 2026 Potisk – TESTOVACÍ OBCHOD · Potištěno v&nbsp;Chomutově</p>
 
 </footer>
 
 
 </footer>
 </div>
-<style>.potisk-odstoupit{text-align:center;padding:14px 16px;margin:0;background:#f1f1ee;border-top:2px solid #1d1d1b;font:700 17px/1.4 system-ui,sans-serif}.potisk-odstoupit a{color:#1d1d1b;text-decoration:underline;text-underline-offset:3px}.potisk-odstoupit .potisk-oddelovac{margin:0 14px}.potisk-pravni-odkazy{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-top:8px;font:400 14px/1.6 system-ui,sans-serif}.potisk-pravni-odkazy a{white-space:nowrap;text-underline-offset:2px}</style><div class="potisk-odstoupit"><a href="https://plautusius.github.io/eshop-potisky-nahled/?potisk_odstoupeni=1" rel="nofollow">Odstoupit od smlouvy</a><span class="potisk-oddelovac" aria-hidden="true">|</span><a href="https://plautusius.github.io/eshop-potisky-nahled/?potisk_reklamace=1" rel="nofollow">Reklamovat zboží</a></div><script type="speculationrules">
+<style>.potisk-odstoupit{text-align:center;padding:14px 16px;margin:0;background:#f1f1ee;border-top:2px solid #1d1d1b;font:700 17px/1.4 system-ui,sans-serif}.potisk-odstoupit a{color:#1d1d1b;text-decoration:underline;text-underline-offset:3px}.potisk-odstoupit .potisk-oddelovac{margin:0 14px}.potisk-pravni-odkazy{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-top:8px;font:400 14px/1.6 system-ui,sans-serif}.potisk-pravni-odkazy a{white-space:nowrap;text-underline-offset:2px}</style><div class="potisk-odstoupit"><a href="https://plautusius.github.io/eshop-potisky-nahled/odstoupeni-od-smlouvy/" rel="nofollow">Odstoupit od smlouvy</a><span class="potisk-oddelovac" aria-hidden="true">|</span><a href="https://plautusius.github.io/eshop-potisky-nahled/reklamace-zbozi/" rel="nofollow">Reklamovat zboží</a></div><script type="speculationrules">
 {"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/potisk-dilna/*","/wp-content/themes/twentytwentyfive/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
 </script>
 <script data-wp-router-options="{&quot;loadOnClientNavigation&quot;:true}" fetchpriority="low" id="@wordpress/block-library/navigation/view-js-module" src="https://plautusius.github.io/eshop-potisky-nahled/wp-includes/js/dist/script-modules/block-library/navigation/view.min.js" type="module"></script>

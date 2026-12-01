@@ -11,7 +11,7 @@ document.body.appendChild(o);o.querySelector('button').onclick=function(){o.styl
 function ukaz(e){e.preventDefault();e.stopPropagation();o.style.display='flex'}
 document.addEventListener('submit',ukaz,true);
 document.addEventListener('click',function(e){var a=e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'';
-if(/add-to-cart|\/kosik|\/pokladna|\/muj-ucet|\/odstoupeni/.test(h)||a.matches('.single_add_to_cart_button,.wc-block-mini-cart__button,.wp-block-woocommerce-customer-account a'))ukaz(e)},true);
+if(/add-to-cart|\/pokladna/.test(h)||a.matches('.single_add_to_cart_button,.wc-block-mini-cart__button,.checkout-button'))ukaz(e)},true);
 document.querySelectorAll('input[type=file]').forEach(function(i){i.addEventListener('click',ukaz,true)})});</script>
 
 	<meta charset="UTF-8" />
@@ -322,28 +322,28 @@ var woocommerce_params = {"ajax_url":"/wp-admin/admin-ajax.php","wc_ajax_url":"/
 	<div class="wp-block-group alignfull has-global-padding is-layout-constrained wp-block-group-is-layout-constrained" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
 		
 		<h1 class="wp-block-post-title">Cookies</h1>
-		<div class="entry-content alignfull wp-block-post-content has-global-padding is-layout-constrained wp-block-post-content-is-layout-constrained"><div class="potisk-navrh" role="note" style="border:3px solid #b00020;background:#fde8e8;color:#5c0010;padding:12px 16px;margin:0 0 20px;border-radius:6px;font-weight:700">NÁVRH ze dne 30. 11. 2026 – text nebyl právně posouzen. Před zveřejněním ho musí schválit majitel (ideálně advokát).</div>
+		<div class="entry-content alignfull wp-block-post-content has-global-padding is-layout-constrained wp-block-post-content-is-layout-constrained"><div class="potisk-navrh" role="note" style="border:3px solid #b00020;background:#fde8e8;color:#5c0010;padding:12px 16px;margin:0 0 20px;border-radius:6px;font-weight:700">NÁVRH ze dne 1. 12. 2026 – text nebyl právně posouzen. Před zveřejněním ho musí schválit majitel (ideálně advokát).</div>
 <p>Cookies jsou malé soubory, které si web ukládá ve vašem prohlížeči.</p>
-<p><strong>Používáme jen cookies nezbytné pro fungování košíku a objednávky.</strong> Nepoužíváme analytické ani marketingové cookies (žádné Google Analytics, Meta Pixel ani podobné nástroje). Proto se vás na souhlas neptáme.</p>
-<p>Pokud bychom v budoucnu analytiku nebo reklamu přidali, nejprve vás požádáme o souhlas a umožníme ho stejně snadno odmítnout.</p>
-<h2>Seznam cookies</h2>
+<p><strong>Používáme jen cookies a&nbsp;úložiště nezbytné pro košík, nahrání fotek a&nbsp;objednávku.</strong> Nepoužíváme analytické ani marketingové cookies (žádné Google Analytics, Meta Pixel ani podobné nástroje). Proto se vás na souhlas neptáme.</p>
+<p>Pokud bychom v&nbsp;budoucnu analytiku nebo reklamu přidali, nejprve vás požádáme o&nbsp;souhlas a&nbsp;umožníme ho stejně snadno odmítnout.</p>
+<h2>Seznam cookies a&nbsp;úložišť</h2>
 <table>
 <thead>
 <tr>
 <th>Název</th>
-<th>K čemu slouží</th>
+<th>K&nbsp;čemu slouží</th>
 <th>Jak dlouho</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>wp_woocommerce_session_…</code></td>
-<td>Pamatuje si váš košík a nahrané fotky během nákupu. Nastaví se, když vložíte zboží do košíku nebo otevřete editor potisku.</td>
+<td>Pamatuje si váš košík a&nbsp;nahrané fotky během nákupu. Nastaví se, když vložíte zboží do košíku nebo otevřete stránku výrobku s&nbsp;vlastní fotkou či vlastním zadáním (je potřeba k&nbsp;bezpečnému nahrání fotky jen pro vás).</td>
 <td>48 hodin</td>
 </tr>
 <tr>
 <td><code>woocommerce_items_in_cart</code></td>
-<td>Říká webu, že máte něco v košíku.</td>
+<td>Říká webu, že máte něco v&nbsp;košíku.</td>
 <td>do zavření prohlížeče</td>
 </tr>
 <tr>
@@ -351,11 +351,28 @@ var woocommerce_params = {"ajax_url":"/wp-admin/admin-ajax.php","wc_ajax_url":"/
 <td>Pomáhá správně zobrazit aktuální obsah košíku.</td>
 <td>do zavření prohlížeče</td>
 </tr>
+<tr>
+<td><code>potisk_pristup</code></td>
+<td>Ověří, že odkaz z&nbsp;našeho e-mailu (schválení náhledu, doplatek, změna výdejního místa) otevíráte vy. Neobsahuje osobní údaje.</td>
+<td>2 hodiny</td>
+</tr>
+<tr>
+<td><code>potisk:&lt;číslo výrobku&gt;</code> (úložiště relace prohlížeče, ne cookie)</td>
+<td>Pamatuje si rozpracovaný návrh v&nbsp;editoru (rozvržení, fotky, text), abyste o&nbsp;něj nepřišli při obnovení stránky.</td>
+<td>do zavření panelu prohlížeče</td>
+</tr>
+<tr>
+<td><code>storeApiNonce</code>, <code>storeApiCartHash</code>, <code>storeApiCartData</code> (místní úložiště prohlížeče)</td>
+<td>Technické údaje košíku pro rychlé zobrazení; mohou vzniknout při práci s&nbsp;košíkem. Neobsahují údaje o&nbsp;vás.</td>
+<td>do smazání v&nbsp;prohlížeči</td>
+</tr>
 </tbody>
 </table>
-<p>Web nenačítá písma, skripty ani obrázky z cizích serverů.</p>
-<p>Cookies můžete kdykoli smazat v nastavení prohlížeče. Bez nich ale nepůjde nakoupit.</p>
-<p>Seznam jsme ověřili dne 30. 11. 2026. Obsluha přihlášená do administrace webu má navíc přihlašovací cookies WordPressu – ty se návštěvníkům obchodu nenastavují.</p>
+<p>Kromě cookies používá editor potisku úložiště relace prohlížeče (sessionStorage). Smaže se zavřením panelu.</p>
+<h2>Mapa výdejních míst Zásilkovny</h2>
+<p>Web nenačítá písma ani skripty z&nbsp;cizích serverů, s&nbsp;jedinou výjimkou: když v&nbsp;pokladně kliknete na „Vybrat výdejní místo“, načte se mapa výdejních míst ze serveru Zásilkovny (Packeta). Zásilkovna při tom získá vaši IP adresu a&nbsp;informace o&nbsp;prohlížeči a&nbsp;může do vašeho zařízení uložit vlastní cookies nebo podobné údaje. Dokud na tlačítko nekliknete, nic z&nbsp;cizího serveru se nenačítá. Zásady zpracování osobních údajů Zásilkovny: [DOPLNÍ MAJITEL: odkaz].</p>
+<p>Cookies můžete kdykoli smazat v&nbsp;nastavení prohlížeče. Bez nich ale nepůjde nakoupit.</p>
+<p>Seznam jsme ověřili dne 1. 12. 2026. Obsluha přihlášená do administrace webu má navíc přihlašovací cookies WordPressu – ty se návštěvníkům obchodu nenastavují.</p>
 </div>
 	</div>
 	
@@ -384,7 +401,7 @@ var woocommerce_params = {"ajax_url":"/wp-admin/admin-ajax.php","wc_ajax_url":"/
 <div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:44%">
 <p class="dilna-paticka-nazev wp-block-site-title"><a href="https://plautusius.github.io/eshop-potisky-nahled" target="_self" rel="home">Potisk – TESTOVACÍ OBCHOD</a></p>
 
-<p class="wp-block-paragraph">Malá rodinná dílna z&nbsp;Chomutova. Hrnky s&nbsp;vašimi fotografiemi potiskujeme jeden po druhém a&nbsp;vyrábíme až podle náhledu, který sami schválíte.</p>
+<p class="wp-block-paragraph">Malá rodinná dílna z&nbsp;Chomutova. Hrnky s&nbsp;vašimi fotografiemi potiskujeme jeden po druhém a&nbsp;výrobky s&nbsp;vašimi fotografiemi vyrábíme až podle náhledu, který sami schválíte.</p>
 
 </div>
 
@@ -443,14 +460,14 @@ var woocommerce_params = {"ajax_url":"/wp-admin/admin-ajax.php","wc_ajax_url":"/
 </div>
 
 
-<p class="alignwide dilna-paticka-spodek wp-block-paragraph">© 2026 Potisk – TESTOVACÍ OBCHOD · Vyrobeno v Chomutově</p>
+<p class="alignwide dilna-paticka-spodek wp-block-paragraph">© 2026 Potisk – TESTOVACÍ OBCHOD · Potištěno v&nbsp;Chomutově</p>
 
 </footer>
 
 
 </footer>
 </div>
-<style>.potisk-odstoupit{text-align:center;padding:14px 16px;margin:0;background:#f1f1ee;border-top:2px solid #1d1d1b;font:700 17px/1.4 system-ui,sans-serif}.potisk-odstoupit a{color:#1d1d1b;text-decoration:underline;text-underline-offset:3px}.potisk-odstoupit .potisk-oddelovac{margin:0 14px}.potisk-pravni-odkazy{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-top:8px;font:400 14px/1.6 system-ui,sans-serif}.potisk-pravni-odkazy a{white-space:nowrap;text-underline-offset:2px}</style><div class="potisk-odstoupit"><a href="https://plautusius.github.io/eshop-potisky-nahled/?potisk_odstoupeni=1" rel="nofollow">Odstoupit od smlouvy</a><span class="potisk-oddelovac" aria-hidden="true">|</span><a href="https://plautusius.github.io/eshop-potisky-nahled/?potisk_reklamace=1" rel="nofollow">Reklamovat zboží</a></div><script type="speculationrules">
+<style>.potisk-odstoupit{text-align:center;padding:14px 16px;margin:0;background:#f1f1ee;border-top:2px solid #1d1d1b;font:700 17px/1.4 system-ui,sans-serif}.potisk-odstoupit a{color:#1d1d1b;text-decoration:underline;text-underline-offset:3px}.potisk-odstoupit .potisk-oddelovac{margin:0 14px}.potisk-pravni-odkazy{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-top:8px;font:400 14px/1.6 system-ui,sans-serif}.potisk-pravni-odkazy a{white-space:nowrap;text-underline-offset:2px}</style><div class="potisk-odstoupit"><a href="https://plautusius.github.io/eshop-potisky-nahled/odstoupeni-od-smlouvy/" rel="nofollow">Odstoupit od smlouvy</a><span class="potisk-oddelovac" aria-hidden="true">|</span><a href="https://plautusius.github.io/eshop-potisky-nahled/reklamace-zbozi/" rel="nofollow">Reklamovat zboží</a></div><script type="speculationrules">
 {"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/potisk-dilna/*","/wp-content/themes/twentytwentyfive/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
 </script>
 <script data-wp-router-options="{&quot;loadOnClientNavigation&quot;:true}" fetchpriority="low" id="@wordpress/block-library/navigation/view-js-module" src="https://plautusius.github.io/eshop-potisky-nahled/wp-includes/js/dist/script-modules/block-library/navigation/view.min.js" type="module"></script>

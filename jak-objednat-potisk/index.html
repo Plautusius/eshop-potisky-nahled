@@ -11,7 +11,7 @@ document.body.appendChild(o);o.querySelector('button').onclick=function(){o.styl
 function ukaz(e){e.preventDefault();e.stopPropagation();o.style.display='flex'}
 document.addEventListener('submit',ukaz,true);
 document.addEventListener('click',function(e){var a=e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'';
-if(/add-to-cart|\/kosik|\/pokladna|\/muj-ucet|\/odstoupeni/.test(h)||a.matches('.single_add_to_cart_button,.wc-block-mini-cart__button,.wp-block-woocommerce-customer-account a'))ukaz(e)},true);
+if(/add-to-cart|\/pokladna/.test(h)||a.matches('.single_add_to_cart_button,.wc-block-mini-cart__button,.checkout-button'))ukaz(e)},true);
 document.querySelectorAll('input[type=file]').forEach(function(i){i.addEventListener('click',ukaz,true)})});</script>
 
 	<meta charset="UTF-8" />
@@ -322,32 +322,33 @@ var woocommerce_params = {"ajax_url":"/wp-admin/admin-ajax.php","wc_ajax_url":"/
 	<div class="wp-block-group alignfull has-global-padding is-layout-constrained wp-block-group-is-layout-constrained" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
 		
 		<h1 class="wp-block-post-title">Jak objednat potisk</h1>
-		<div class="entry-content alignfull wp-block-post-content has-global-padding is-layout-constrained wp-block-post-content-is-layout-constrained"><div class="potisk-navrh" role="note" style="border:3px solid #b00020;background:#fde8e8;color:#5c0010;padding:12px 16px;margin:0 0 20px;border-radius:6px;font-weight:700">NÁVRH ze dne 30. 11. 2026 – text nebyl právně posouzen. Před zveřejněním ho musí schválit majitel (ideálně advokát).</div>
+		<div class="entry-content alignfull wp-block-post-content has-global-padding is-layout-constrained wp-block-post-content-is-layout-constrained"><div class="potisk-navrh" role="note" style="border:3px solid #b00020;background:#fde8e8;color:#5c0010;padding:12px 16px;margin:0 0 20px;border-radius:6px;font-weight:700">NÁVRH ze dne 1. 12. 2026 – text nebyl právně posouzen. Před zveřejněním ho musí schválit majitel (ideálně advokát).</div>
 <h2>Krok za krokem</h2>
 <ol>
 <li><strong>Vyberte výrobek</strong> – například fotohrnek.</li>
-<li><strong>Nahrajte fotku</strong> a posuňte nebo přibližte výřez. Můžete přidat i text.</li>
+<li><strong>Nahrajte fotku</strong> a&nbsp;posuňte nebo přibližte výřez. Můžete přidat i&nbsp;text. U&nbsp;výrobků na vlastní zadání vyplníte formulář zadání.</li>
 <li>Když má fotka příliš málo bodů pro kvalitní tisk, editor vás <strong>upozorní</strong>. Rozhodnutí je na vás.</li>
-<li><strong>Vložte do košíku</strong> a přejděte do pokladny. Účet zakládat nemusíte.</li>
-<li>Vyplňte údaje a potvrďte tlačítkem <strong>„Objednávka zavazující k platbě“</strong>.</li>
-<li><strong>Zaplaťte převodem</strong> s variabilním symbolem z e-mailu.</li>
-<li>Pošleme vám odkaz na <strong>náhled (korekturu)</strong>. Náhled schvalte, nebo napište, co změnit.</li>
-<li>Výrobek vyrobíme, až je objednávka <strong>zaplacená a náhled schválený</strong>.</li>
-<li>Zásilku odešleme a pošleme vám sledovací číslo.</li>
+<li><strong>Vložte do košíku</strong> a&nbsp;přejděte do pokladny. Účet zakládat nemusíte.</li>
+<li>Vyplňte údaje, vyberte dopravu a&nbsp;platbu, zkontrolujte souhrn a&nbsp;potvrďte tlačítkem <strong>„Objednávka zavazující k&nbsp;platbě“</strong>.</li>
+<li>Přijde vám <strong>e-mail s&nbsp;potvrzením přijetí objednávky</strong>. Tím je smlouva uzavřena.</li>
+<li><strong>Zaplaťte převodem</strong> s&nbsp;variabilním symbolem z&nbsp;e-mailu.</li>
+<li>U&nbsp;výrobku s&nbsp;vaší fotkou nebo na vaše zadání vám pošleme odkaz na <strong>náhled (korekturu) či návrh</strong>. Schvalte ho, nebo napište, co změnit.</li>
+<li>Výrobek vyrobíme, až je objednávka <strong>zaplacená</strong> a&nbsp;náhled či návrh <strong>schválený</strong>. Hrnek s&nbsp;hotovým motivem vyrábíme hned po zaplacení.</li>
+<li>Zásilku odešleme a&nbsp;pošleme vám sledovací číslo.</li>
 </ol>
 <h2>Úprava fotky za příplatek</h2>
 <p>Fotku vám můžeme upravit (například rozjasnit nebo odstranit drobnou vadu). Je to placená služba.</p>
 <ul>
-<li>Cenu drobné úpravy vidíte v editoru <strong>ještě před objednáním</strong>.</li>
-<li>U náročnější úpravy vám nejdřív pošleme cenu ke schválení. Bez vašeho souhlasu nic neúčtujeme.</li>
-<li>Opravu naší chyby děláme vždy zdarma.</li>
+<li>Cenu drobné úpravy vidíte v&nbsp;editoru <strong>ještě před objednáním</strong>.</li>
+<li>U&nbsp;náročnější úpravy vám nejdřív pošleme cenu ke schválení. Bez vašeho souhlasu nic neúčtujeme.</li>
+<li>Chybu na naší straně v&nbsp;náhledu opravíme bez příplatku.</li>
 </ul>
 <h2>Na co myslet</h2>
 <ul>
-<li><strong>Práva k fotce:</strong> nahrajte jen fotku, kterou smíte použít. Pokud jsou na ní jiní lidé, měli by s potiskem souhlasit (u dětí jejich rodiče).</li>
-<li><strong>Barvy:</strong> každý displej ukazuje barvy trochu jinak. Neslibujeme, že barva na hrnku bude přesně stejná jako na vaší obrazovce.</li>
-<li><strong>Vrácení:</strong> výrobek s vaší vlastní fotkou nebo textem je vyrobený podle vašeho zadání. Proto ho nelze vrátit do 14 dnů bez udání důvodu. Reklamace vad tím není dotčena.</li>
-<li><strong>Soukromí:</strong> vaše fotky nikde nezveřejňujeme a používáme je jen pro vaši zakázku. Více v části <a href="https://plautusius.github.io/eshop-potisky-nahled/osobni-udaje/">Ochrana osobních údajů</a>.</li>
+<li><strong>Práva k&nbsp;fotce:</strong> nahrajte jen fotku, kterou smíte použít. Pokud jsou na ní jiní lidé, měli by s&nbsp;potiskem souhlasit (u&nbsp;nezletilých jejich zákonní zástupci).</li>
+<li><strong>Barvy:</strong> každý displej zobrazuje barvy trochu jinak, proto se odstín tisku může mírně lišit od toho, co vidíte na obrazovce. Výrazná barevná odchylka nebo špatný tisk je vada a&nbsp;můžete ji reklamovat.</li>
+<li><strong>Vrácení:</strong> výrobek vyrobený podle vašeho zadání (s&nbsp;vaší vlastní fotkou, textem nebo návrhem připraveným jen pro vás) nelze vrátit do 14 dnů bez udání důvodu. Hrnek s&nbsp;hotovým motivem z&nbsp;naší nabídky vrátit <strong>lze</strong>. Reklamace vad tím není dotčena.</li>
+<li><strong>Soukromí:</strong> vaše fotky nikde nezveřejňujeme a&nbsp;používáme je jen pro vaši zakázku. Více v&nbsp;části <a href="https://plautusius.github.io/eshop-potisky-nahled/osobni-udaje/">Ochrana osobních údajů</a>.</li>
 </ul>
 </div>
 	</div>
@@ -377,7 +378,7 @@ var woocommerce_params = {"ajax_url":"/wp-admin/admin-ajax.php","wc_ajax_url":"/
 <div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:44%">
 <p class="dilna-paticka-nazev wp-block-site-title"><a href="https://plautusius.github.io/eshop-potisky-nahled" target="_self" rel="home">Potisk – TESTOVACÍ OBCHOD</a></p>
 
-<p class="wp-block-paragraph">Malá rodinná dílna z&nbsp;Chomutova. Hrnky s&nbsp;vašimi fotografiemi potiskujeme jeden po druhém a&nbsp;vyrábíme až podle náhledu, který sami schválíte.</p>
+<p class="wp-block-paragraph">Malá rodinná dílna z&nbsp;Chomutova. Hrnky s&nbsp;vašimi fotografiemi potiskujeme jeden po druhém a&nbsp;výrobky s&nbsp;vašimi fotografiemi vyrábíme až podle náhledu, který sami schválíte.</p>
 
 </div>
 
@@ -436,14 +437,14 @@ var woocommerce_params = {"ajax_url":"/wp-admin/admin-ajax.php","wc_ajax_url":"/
 </div>
 
 
-<p class="alignwide dilna-paticka-spodek wp-block-paragraph">© 2026 Potisk – TESTOVACÍ OBCHOD · Vyrobeno v Chomutově</p>
+<p class="alignwide dilna-paticka-spodek wp-block-paragraph">© 2026 Potisk – TESTOVACÍ OBCHOD · Potištěno v&nbsp;Chomutově</p>
 
 </footer>
 
 
 </footer>
 </div>
-<style>.potisk-odstoupit{text-align:center;padding:14px 16px;margin:0;background:#f1f1ee;border-top:2px solid #1d1d1b;font:700 17px/1.4 system-ui,sans-serif}.potisk-odstoupit a{color:#1d1d1b;text-decoration:underline;text-underline-offset:3px}.potisk-odstoupit .potisk-oddelovac{margin:0 14px}.potisk-pravni-odkazy{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-top:8px;font:400 14px/1.6 system-ui,sans-serif}.potisk-pravni-odkazy a{white-space:nowrap;text-underline-offset:2px}</style><div class="potisk-odstoupit"><a href="https://plautusius.github.io/eshop-potisky-nahled/?potisk_odstoupeni=1" rel="nofollow">Odstoupit od smlouvy</a><span class="potisk-oddelovac" aria-hidden="true">|</span><a href="https://plautusius.github.io/eshop-potisky-nahled/?potisk_reklamace=1" rel="nofollow">Reklamovat zboží</a></div><script type="speculationrules">
+<style>.potisk-odstoupit{text-align:center;padding:14px 16px;margin:0;background:#f1f1ee;border-top:2px solid #1d1d1b;font:700 17px/1.4 system-ui,sans-serif}.potisk-odstoupit a{color:#1d1d1b;text-decoration:underline;text-underline-offset:3px}.potisk-odstoupit .potisk-oddelovac{margin:0 14px}.potisk-pravni-odkazy{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-top:8px;font:400 14px/1.6 system-ui,sans-serif}.potisk-pravni-odkazy a{white-space:nowrap;text-underline-offset:2px}</style><div class="potisk-odstoupit"><a href="https://plautusius.github.io/eshop-potisky-nahled/odstoupeni-od-smlouvy/" rel="nofollow">Odstoupit od smlouvy</a><span class="potisk-oddelovac" aria-hidden="true">|</span><a href="https://plautusius.github.io/eshop-potisky-nahled/reklamace-zbozi/" rel="nofollow">Reklamovat zboží</a></div><script type="speculationrules">
 {"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/potisk-dilna/*","/wp-content/themes/twentytwentyfive/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
 </script>
 <script data-wp-router-options="{&quot;loadOnClientNavigation&quot;:true}" fetchpriority="low" id="@wordpress/block-library/navigation/view-js-module" src="https://plautusius.github.io/eshop-potisky-nahled/wp-includes/js/dist/script-modules/block-library/navigation/view.min.js" type="module"></script>
