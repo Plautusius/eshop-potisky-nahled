@@ -1,0 +1,11 @@
+.potisk-zadani { margin: 0 0 1.25em; padding: 1em; border: 1px solid #d5cfc7; border-radius: 6px; background: #fffdf9; }
+.potisk-zadani h3 { margin: 0 0 .6em; font-size: 1.1rem; }
+.potisk-zadani-pole { margin: 0 0 .9em; }
+.potisk-zadani-pole > label { display: block; font-weight: 600; margin-bottom: .3em; }
+.potisk-zadani textarea { width: 100%; box-sizing: border-box; font: inherit; padding: .5em; }
+.potisk-zadani-seznam { list-style: none; margin: .5em 0 0; padding: 0; }
+.potisk-zadani-polozka { display: flex; align-items: center; gap: .6em; margin: 0 0 .4em; }
+.potisk-zadani-polozka img { height: auto; border: 1px solid #ccc; }
+.potisk-zadani-napoveda { font-size: .9rem; color: #555; margin: .3em 0 0; }
+.potisk-zadani-stav { color: #b00020; min-height: 1.2em; margin: .3em 0 0; }
+.potisk-zadani-souhlas label { font-weight: 400; }

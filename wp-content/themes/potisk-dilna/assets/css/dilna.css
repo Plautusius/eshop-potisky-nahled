@@ -1,0 +1,407 @@
+/* === Potisk – rodinná dílna v2: střídmý editoriální vzhled ===
+   Barvy a písma jsou v theme.json; tady je kompozice. */
+:root {
+  --d-papir: var(--wp--preset--color--base);
+  --d-inkoust: var(--wp--preset--color--contrast);
+  --d-hlina: var(--wp--preset--color--accent-1);
+  --d-pisek: var(--wp--preset--color--accent-2);
+  --d-salvej: var(--wp--preset--color--accent-3);
+  --d-kamen: var(--wp--preset--color--accent-4);
+  --d-bila: var(--wp--preset--color--accent-5);
+  --d-linka: var(--wp--preset--color--accent-6);
+  --d-serif: var(--wp--preset--font-family--fraunces);
+  --d-sans: var(--wp--preset--font-family--manrope);
+  --d-okraj: clamp(20px, 5vw, 64px);
+  --d-sekce: clamp(72px, 10vw, 144px);
+  --d-ease: cubic-bezier(.2, .7, .2, 1);
+}
+html { scroll-behavior: smooth; }
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; font-feature-settings: "kern", "liga"; }
+:where(.wp-site-blocks) > * { margin-block-start: 0; }
+img { height: auto; }
+::selection { background: var(--d-pisek); color: var(--d-inkoust); }
+:where(h1, h2, h3) em { font-style: italic; font-weight: 340; color: var(--d-hlina); }
+p { text-wrap: pretty; }
+:where(h1, h2, h3) { text-wrap: balance; font-variation-settings: "opsz" 60; }
+a { text-underline-offset: .2em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--d-hlina); outline-offset: 3px; }
+
+/* --- Typografické prvky --- */
+.dilna-stitek {
+  display: inline-flex; align-items: center; gap: 12px; margin: 0 0 1.1rem;
+  font-family: var(--d-sans); font-size: .72rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--d-kamen);
+}
+.dilna-stitek::before { content: ""; width: 28px; height: 1px; background: currentColor; opacity: .6; }
+.dilna-tlumeny { color: var(--d-kamen); }
+.dilna-odkaz-sipka { margin: 0; font-weight: 600; font-size: .95rem; letter-spacing: .01em; }
+.dilna-odkaz-sipka a, .dilna-odkaz-sipka--span {
+  color: var(--d-inkoust); text-decoration: none; display: inline-flex; align-items: center; gap: .6em;
+  border-bottom: 1px solid currentColor; padding-bottom: 3px; transition: color .2s, gap .25s var(--d-ease);
+}
+.dilna-odkaz-sipka a::after, .dilna-odkaz-sipka--span::after { content: "→"; font-weight: 400; }
+.dilna-odkaz-sipka a:hover, a:hover .dilna-odkaz-sipka--span { color: var(--d-hlina); gap: .9em; }
+
+/* --- Tlačítka --- */
+.wp-element-button, .wp-block-button__link { transition: background-color .25s var(--d-ease), color .25s; }
+.wp-block-button.is-style-outline > .wp-block-button__link {
+  background: transparent; color: var(--d-inkoust); border: 1px solid var(--d-inkoust); padding: calc(1rem - 1px) calc(1.9rem - 1px);
+}
+.wp-block-button.is-style-outline > .wp-block-button__link:hover { background: var(--d-inkoust); color: var(--d-papir); }
+.dilna-tlacitko-svetle .wp-block-button__link { background: var(--d-papir); color: var(--d-inkoust); }
+.dilna-tlacitko-svetle .wp-block-button__link:hover { background: var(--d-pisek); color: var(--d-inkoust); }
+
+/* --- Hlavička --- */
+.dilna-hlavicka {
+  position: sticky; top: 0; z-index: 50; background: var(--d-papir);
+  border-bottom: 1px solid var(--d-linka); padding: 18px var(--d-okraj);
+}
+.admin-bar .dilna-hlavicka { top: 32px; }
+@media (max-width: 782px) { .admin-bar .dilna-hlavicka { top: 0; position: relative; } }
+.dilna-hlavicka-radek { gap: 28px; align-items: center; }
+.dilna-znacka .wp-block-site-title { white-space: nowrap; }
+.dilna-podtitul { margin: 4px 0 0; font-size: .68rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--d-kamen); }
+.dilna-hlavicka-vpravo { gap: 26px; align-items: center; }
+.dilna-menu .wp-block-navigation__container { gap: 30px; flex-wrap: nowrap; white-space: nowrap; }
+.dilna-menu .wp-block-navigation-item__content { position: relative; padding: 6px 0; }
+.dilna-menu .wp-block-navigation-item__content::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor;
+  transform: scaleX(0); transform-origin: left; transition: transform .3s var(--d-ease);
+}
+.dilna-menu .wp-block-navigation-item__content:hover::after, .dilna-menu [aria-current="page"]::after { transform: scaleX(1); }
+.dilna-hlavicka .wc-block-mini-cart__button { padding: 6px; }
+.dilna-hlavicka .wc-block-mini-cart__badge { background: var(--d-inkoust); color: var(--d-papir); font-weight: 600; }
+.dilna-hlavicka .wc-block-customer-account, .dilna-hlavicka .wp-block-woocommerce-customer-account { display: none !important; }
+@media (max-width: 1180px) {
+  .dilna-podtitul { display: none; }
+  .dilna-menu .wp-block-navigation__container { gap: 20px; }
+}
+@media (max-width: 600px) {
+  .dilna-hlavicka { padding: 14px 18px; }
+  .dilna-znacka { min-width: 0; flex: 1 1 auto; }
+  .dilna-znacka .wp-block-site-title { white-space: normal; font-size: 1.15rem; }
+  .dilna-hlavicka-vpravo { flex: none; gap: 4px; }
+}
+/* Mobilní menu */
+.wp-block-navigation__responsive-container.is-menu-open { background: var(--d-papir) !important; padding: 28px var(--d-okraj) !important; }
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content,
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container { align-items: flex-start !important; }
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container { gap: 6px !important; padding-top: 36px; width: 100%; }
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item { width: 100%; border-bottom: 1px solid var(--d-linka); }
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content {
+  font-family: var(--d-serif); font-size: 1.9rem; font-weight: 360; letter-spacing: -.01em; padding: 14px 0 !important;
+}
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content::after { display: none; }
+
+/* --- Sekce obecně --- */
+.dilna-uvod > * { margin-block-start: 0 !important; }
+.dilna-sekce { padding: var(--d-sekce) var(--d-okraj); }
+.dilna-sekce-hlava { margin-bottom: clamp(32px, 4vw, 56px); align-items: flex-end; gap: 24px; }
+.dilna-sekce-hlava h2 { margin: 0; }
+
+/* --- Úvod: hero --- */
+.dilna-hero { padding: clamp(40px, 6vw, 88px) var(--d-okraj) clamp(56px, 7vw, 104px); }
+.dilna-hero-sloupce { gap: clamp(32px, 6vw, 96px) !important; }
+.dilna-hero-nadpis {
+  font-size: var(--wp--preset--font-size--xxx-large); font-weight: 360; line-height: 1.04; letter-spacing: -.022em;
+  margin: 0 0 1.75rem; font-variation-settings: "opsz" 72;
+}
+.dilna-hero-nadpis em { display: block; font-weight: 340; }
+.dilna-hero-perex { font-size: var(--wp--preset--font-size--large); line-height: 1.6; color: #3E3530; max-width: 30em; margin-bottom: 2.25rem; }
+.dilna-hero-akce { gap: 32px !important; align-items: center; }
+.dilna-hero-akce .wp-block-buttons { margin: 0; }
+.dilna-fakta {
+  display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0;
+  margin: clamp(40px, 5vw, 64px) 0 0; padding: 24px 0 0; border-top: 1px solid var(--d-linka);
+}
+.dilna-fakta > div { padding-right: clamp(20px, 3vw, 40px); margin-right: clamp(20px, 3vw, 40px); border-right: 1px solid var(--d-linka); }
+.dilna-fakta > div:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+.dilna-fakta dt { font-size: .68rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--d-kamen); margin-bottom: 6px; }
+.dilna-fakta dd { margin: 0; font-family: var(--d-serif); font-size: 1.15rem; font-weight: 400; }
+.dilna-hero-obrazek { margin: 0; position: relative; }
+.dilna-hero-obrazek img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+.dilna-hero-obrazek figcaption {
+  margin: 12px 0 0; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--d-kamen); text-align: right;
+}
+
+/* Pás s hodnotami */
+.dilna-pas { border-block: 1px solid var(--d-linka); padding: 0 var(--d-okraj); background: var(--d-bila); }
+.dilna-pas-seznam { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+.dilna-pas-seznam li {
+  padding: 26px 0; display: flex; align-items: baseline; gap: 14px; font-size: .95rem; color: #3E3530;
+  border-left: 1px solid var(--d-linka); padding-left: clamp(16px, 3vw, 40px);
+}
+.dilna-pas-seznam li:first-child { border-left: 0; padding-left: 0; }
+.dilna-pas-cislo { font-family: var(--d-serif); font-style: italic; color: var(--d-hlina); font-size: 1.05rem; }
+
+/* Postup */
+.dilna-postup-sloupce { gap: clamp(40px, 7vw, 120px) !important; }
+.dilna-postup-hlava { position: sticky; top: 120px; align-self: flex-start; }
+.dilna-postup-hlava h2 { margin-top: 0; }
+.dilna-kroky { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--d-inkoust); }
+.dilna-kroky li { display: grid; grid-template-columns: 88px 1fr; gap: 24px; padding: 36px 0 38px; border-bottom: 1px solid var(--d-linka); }
+.dilna-krok-cislo { font-family: var(--d-serif); font-size: 2.6rem; font-weight: 320; line-height: 1; color: var(--d-hlina); font-variation-settings: "opsz" 72; }
+.dilna-kroky h3 { margin: .2rem 0 .6rem; font-size: 1.6rem; font-weight: 400; }
+.dilna-kroky p { margin: 0; color: #4A403A; max-width: 34em; }
+
+/* Výrobky na úvodu */
+.dilna-vyrobky { background: var(--d-bila); border-block: 1px solid var(--d-linka); }
+.dilna-hlavni-vyrobek {
+  display: grid; grid-template-columns: 1.35fr 1fr; align-items: stretch; text-decoration: none; color: inherit;
+  background: var(--d-papir); border: 1px solid var(--d-linka); margin: 0 auto clamp(40px, 5vw, 72px);
+}
+.dilna-hlavni-vyrobek-obr { display: block; overflow: hidden; background: var(--d-pisek); }
+.dilna-hlavni-vyrobek-obr img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; transition: transform 1.2s var(--d-ease); }
+.dilna-hlavni-vyrobek:hover .dilna-hlavni-vyrobek-obr img { transform: scale(1.03); }
+.dilna-hlavni-vyrobek-text { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(28px, 5vw, 72px); }
+.dilna-hlavni-vyrobek-nazev { font-family: var(--d-serif); font-size: clamp(1.9rem, 3vw, 2.6rem); font-weight: 360; line-height: 1.1; letter-spacing: -.02em; margin-bottom: 1rem; }
+.dilna-hlavni-vyrobek-popis { color: #4A403A; margin-bottom: 1.5rem; max-width: 28em; }
+.dilna-hlavni-vyrobek-cena { font-family: var(--d-serif); font-size: 1.35rem; margin-bottom: 2rem; }
+
+/* Úprava fotky – před/po */
+.dilna-uprava-sloupce { gap: clamp(40px, 7vw, 112px) !important; }
+.dilna-pred-po { margin: 0; }
+.dilna-pred-po img { display: block; width: 100%; }
+.dilna-pred-po figcaption { display: grid; grid-template-columns: 1fr 1fr; margin-top: 14px; font-size: .72rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--d-kamen); }
+.dilna-pred-po figcaption span + span { padding-left: 16px; }
+.dilna-uprava-text h2 { margin-top: 0; }
+.dilna-uprava-text p { color: #3E3530; }
+
+/* Manifest */
+.dilna-manifest { background: var(--d-pisek); padding: var(--d-sekce) var(--d-okraj); text-align: center; }
+.dilna-manifest .dilna-stitek { justify-content: center; }
+.dilna-manifest .dilna-stitek::after { content: ""; width: 28px; height: 1px; background: currentColor; opacity: .6; }
+.dilna-manifest-text {
+  font-family: var(--d-serif); font-size: clamp(1.6rem, 3.2vw, 2.5rem); font-weight: 330; line-height: 1.32; letter-spacing: -.015em;
+  margin: 0 auto; font-variation-settings: "opsz" 60; text-wrap: balance;
+}
+.dilna-manifest-text em { color: var(--d-hlina); }
+
+/* Otázky */
+.dilna-otazky-sloupce { gap: clamp(40px, 7vw, 120px) !important; }
+.dilna-otazky h2 { margin-top: 0; }
+.dilna-otazka { border-top: 1px solid var(--d-linka); margin: 0 !important; }
+.dilna-otazka:first-of-type { border-top-color: var(--d-inkoust); }
+.dilna-otazka:last-of-type { border-bottom: 1px solid var(--d-linka); }
+.dilna-otazka summary {
+  cursor: pointer; list-style: none; position: relative; padding: 26px 48px 26px 0;
+  font-family: var(--d-serif); font-size: 1.3rem; font-weight: 400; letter-spacing: -.01em;
+}
+.dilna-otazka summary::-webkit-details-marker { display: none; }
+.dilna-otazka summary::after, .dilna-otazka summary::before {
+  content: ""; position: absolute; right: 4px; top: 50%; width: 16px; height: 1px; background: var(--d-inkoust);
+  transition: transform .35s var(--d-ease);
+}
+.dilna-otazka summary::before { transform: rotate(90deg); }
+.dilna-otazka[open] summary::before { transform: rotate(0deg); }
+.dilna-otazka summary:hover { color: var(--d-hlina); }
+.dilna-otazka > p { margin: -6px 0 0; padding: 0 48px 28px 0; color: #4A403A; }
+.dilna-otazky .dilna-odkaz-sipka { margin-top: 32px; }
+
+/* --- Patička --- */
+.dilna-paticka { background: var(--d-inkoust); color: #CDC3B8; padding: clamp(64px, 9vw, 128px) var(--d-okraj) 32px; }
+.dilna-paticka a { color: #F6F2EC; text-decoration: none; }
+.dilna-paticka a:hover { color: #fff; text-decoration: underline; }
+.dilna-paticka-hlava { padding-bottom: clamp(48px, 6vw, 80px); margin-bottom: clamp(40px, 5vw, 64px); border-bottom: 1px solid rgba(246, 242, 236, .14); gap: 32px; }
+.dilna-paticka .dilna-paticka-veta {
+  font-family: var(--d-serif); font-size: clamp(2rem, 4.4vw, 3.6rem); font-weight: 320; line-height: 1.05; letter-spacing: -.03em;
+  color: #F6F2EC; margin: 0; max-width: 16em; font-variation-settings: "opsz" 72;
+}
+.dilna-paticka-veta em { color: #D9A98F; font-weight: 300; }
+.dilna-paticka-sloupce { gap: 48px !important; }
+.dilna-paticka .wp-block-site-title { font-size: 1.5rem; }
+.dilna-paticka .wp-block-site-title a { color: #F6F2EC; }
+.dilna-paticka p { color: #ADA297; max-width: 30em; font-size: .95rem; }
+.dilna-paticka-nadpis { font-family: var(--d-sans); font-size: .68rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #8E8176; margin: 0 0 1.1rem; }
+.dilna-paticka-odkazy { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-size: .95rem; }
+.dilna-paticka-spodek { margin-top: clamp(48px, 6vw, 80px) !important; padding-top: 24px; border-top: 1px solid rgba(246, 242, 236, .14); font-size: .8rem; color: #8E8176 !important; letter-spacing: .02em; }
+/* Lišta doplňku „Odstoupit od smlouvy | Reklamovat zboží“ – musí zůstat dobře vidět */
+.potisk-odstoupit {
+  background: #15120F !important; border-top: 0 !important; color: #F6F2EC;
+  font-family: var(--d-sans) !important; font-size: .95rem !important; font-weight: 600 !important; letter-spacing: .02em;
+  padding: 18px var(--d-okraj) 24px !important;
+}
+.potisk-odstoupit a { color: #F6F2EC !important; }
+.potisk-odstoupit .potisk-oddelovac { color: #6E6055; }
+
+/* --- Obsahové stránky (podmínky, kontakt…) --- */
+body:not(.home) main.wp-block-group { margin-top: 0 !important; }
+body:not(.home) main.wp-block-group > .wp-block-group.alignfull:first-child { padding-top: clamp(48px, 7vw, 96px) !important; padding-bottom: clamp(64px, 8vw, 120px) !important; }
+.wp-block-post-title { font-weight: 360; letter-spacing: -.02em; margin-bottom: 2rem; font-variation-settings: "opsz" 72; }
+.wp-block-post-content h2 { font-size: var(--wp--preset--font-size--x-large); margin-top: 2.75rem; font-weight: 400; }
+.wp-block-post-content h3 { font-size: var(--wp--preset--font-size--large); font-weight: 500; }
+.wp-block-post-content li { margin-bottom: .35rem; }
+.wp-block-post-content table { border-collapse: collapse; width: 100%; }
+.wp-block-post-content :where(th, td) { border-bottom: 1px solid var(--d-linka); padding: 10px 12px 10px 0; text-align: left; }
+
+/* --- Formuláře --- */
+input[type="text"], input[type="email"], input[type="tel"], input[type="password"], input[type="number"],
+input[type="search"], input[type="url"], input[type="date"], select, textarea {
+  font: inherit; color: inherit; background: var(--d-bila);
+  border: 1px solid #CFC3B5; border-radius: 2px; padding: .8rem .9rem; max-width: 100%;
+  transition: border-color .2s, box-shadow .2s;
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--d-inkoust); box-shadow: 0 0 0 3px rgba(30, 26, 23, .08); }
+label { font-weight: 500; font-size: .92rem; }
+.woocommerce form .form-row label { margin-bottom: 6px; display: inline-block; }
+.woocommerce form .form-row .required { color: var(--d-hlina); text-decoration: none; }
+
+/* --- WooCommerce tlačítka --- */
+.woocommerce a.button, .woocommerce button.button, .woocommerce input.button,
+.woocommerce #respond input#submit, .woocommerce a.button.alt, .woocommerce button.button.alt,
+.wc-block-components-button:not(.is-link), .woocommerce .wc-forward {
+  background: var(--d-inkoust) !important; color: var(--d-papir) !important;
+  border: 0 !important; border-radius: 2px !important;
+  font-family: var(--d-sans) !important; font-weight: 600 !important; letter-spacing: .02em;
+  padding: .95rem 1.7rem !important; line-height: 1.2 !important; text-decoration: none !important;
+  transition: background-color .25s var(--d-ease);
+}
+.woocommerce a.button:hover, .woocommerce button.button:hover, .woocommerce button.button.alt:hover,
+.wc-block-components-button:not(.is-link):hover { background: var(--d-hlina) !important; color: #fff !important; }
+.woocommerce button.button:disabled, .woocommerce button.button.disabled { opacity: .4 !important; }
+
+/* --- Výpis výrobků: karty bez rámečků, obrázek na písku, název serifem --- */
+.woocommerce ul.products { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 2.5vw, 36px); margin: 0 !important; padding: 0; }
+.dilna-dalsi-vyrobky .woocommerce ul.products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.woocommerce ul.products::before, .woocommerce ul.products::after { display: none !important; }
+.woocommerce ul.products li.product { width: auto !important; float: none !important; margin: 0 !important; padding: 0 !important; display: flex; flex-direction: column; }
+.woocommerce ul.products li.product a.woocommerce-LoopProduct-link { text-decoration: none; color: inherit; display: block; }
+.woocommerce ul.products li.product a img {
+  margin: 0 0 18px !important; aspect-ratio: 1; object-fit: cover; background: var(--d-pisek); border-radius: 0;
+  transition: opacity .3s;
+}
+.woocommerce ul.products li.product a:hover img { opacity: .9; }
+.woocommerce ul.products li.product .woocommerce-loop-product__title {
+  font-family: var(--d-serif); font-size: 1.2rem !important; font-weight: 400; letter-spacing: -.01em;
+  padding: 0 !important; margin: 0 0 6px !important; color: var(--d-inkoust); line-height: 1.25;
+}
+.woocommerce ul.products li.product .price { color: var(--d-kamen) !important; font-weight: 500; font-size: .95rem !important; margin: 0 !important; }
+.woocommerce ul.products li.product .button, .woocommerce ul.products li.product .added_to_cart { display: none !important; }
+/* Bloková stránka obchodu */
+.wc-block-product-template.wc-block-product-template__responsive { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: clamp(28px, 3vw, 44px) clamp(20px, 2.5vw, 36px) !important; }
+.wc-block-product-template > li { margin: 0 !important; padding: 0 !important; background: none; border: 0; text-align: left !important; }
+.wc-block-product-template .wc-block-components-product-image { margin-bottom: 18px !important; }
+.wc-block-product-template .wc-block-components-product-image img { aspect-ratio: 1; object-fit: cover; background: var(--d-pisek); border-radius: 0 !important; }
+.wc-block-product-template .wp-block-post-title { font-size: 1.2rem !important; font-weight: 400; margin: 0 0 6px !important; text-align: left !important; }
+.wc-block-product-template .wp-block-post-title a { text-decoration: none; color: var(--d-inkoust); }
+.wc-block-product-template .wc-block-components-product-price { color: var(--d-kamen); font-size: .95rem !important; text-align: left !important; }
+.wc-block-product-template .wp-block-woocommerce-product-button { display: none !important; }
+.woocommerce-breadcrumb, .wc-block-breadcrumbs { font-size: .78rem; letter-spacing: .06em; color: var(--d-kamen); }
+.woocommerce-breadcrumb a, .wc-block-breadcrumbs a { color: var(--d-kamen); text-decoration: none; }
+.woocommerce-result-count { color: var(--d-kamen); font-size: .9rem; }
+@media (max-width: 1000px) {
+  .woocommerce ul.products, .dilna-dalsi-vyrobky .woocommerce ul.products,
+  .wc-block-product-template.wc-block-product-template__responsive { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+
+/* --- Stránka výrobku --- */
+.single-product main .wp-block-post-title { font-size: var(--wp--preset--font-size--xx-large); margin: .75rem 0 1rem; }
+.single-product .wp-block-woocommerce-product-price, .single-product .wc-block-components-product-price {
+  font-family: var(--d-serif) !important; font-size: 1.7rem !important; font-weight: 400; color: var(--d-inkoust) !important;
+}
+.potisk-skladem { display: block; font-family: var(--d-sans); font-size: .85rem !important; font-weight: 600; letter-spacing: .04em; color: var(--d-salvej) !important; margin: .5rem 0 0; }
+.potisk-info-odstoupeni { color: var(--d-kamen) !important; font-family: var(--d-sans); font-weight: 400 !important; font-size: .85rem !important; }
+.single-product .wp-block-post-excerpt__excerpt, .single-product .woocommerce-product-details__short-description { font-size: 1.1rem; color: #3E3530; max-width: 40em; }
+.single-product .wp-block-woocommerce-product-meta, .single-product .product_meta { display: none; }
+.single-product .wc-block-components-product-image-gallery img, .single-product .woocommerce-product-gallery img { border-radius: 0; }
+.potisk-termin {
+  display: inline-block; background: transparent; border: 0; border-top: 1px solid var(--d-linka); border-bottom: 1px solid var(--d-linka);
+  padding: 14px 0; margin: 1rem 0 !important; font-size: .95rem;
+}
+.potisk-termin small { color: var(--d-kamen); font-size: .85rem; }
+
+/* Editor potisku (doplněk) – proměnné přebíjí výchozí hodnoty doplňku */
+body #potisk-editor {
+  --potisk-text: #1E1A17; --potisk-tlumeny: #6E6055; --potisk-cara: #CFC3B5; --potisk-podklad: #F6F2EC;
+  --potisk-akcent: #1E1A17; --potisk-ok: #46564C; --potisk-ok-bg: #EBEFEA;
+  font-size: 1rem; margin-top: 2.5rem;
+}
+body #potisk-editor .potisk-krok {
+  background: var(--d-bila); border: 1px solid var(--d-linka); border-radius: 0;
+  padding: clamp(20px, 3.5vw, 40px); margin-bottom: 20px;
+}
+body #potisk-editor .potisk-nadpis, body #potisk-editor .potisk-krok > legend {
+  font-family: var(--d-serif); font-size: 1.6rem; font-weight: 400; letter-spacing: -.01em; margin-bottom: 18px;
+}
+body #potisk-editor .potisk-karta { border: 1px solid var(--potisk-cara); border-radius: 0; background: #fff; transition: border-color .2s; }
+body #potisk-editor .potisk-karta:hover { border-color: #9C8E80; }
+body #potisk-editor .potisk-karta--aktivni { background: #fff; border-color: var(--d-inkoust); box-shadow: inset 0 0 0 1px var(--d-inkoust); }
+body #potisk-editor .potisk-karta-nazev { font-weight: 500; }
+body #potisk-editor .potisk-slot { background: var(--d-papir); border: 1px solid var(--d-linka); border-radius: 0; padding: 20px; }
+body #potisk-editor .potisk-slot--kopie { background: #fff; }
+body #potisk-editor .potisk-slot-nazev, body #potisk-editor .potisk-text-nadpis { font-family: var(--d-serif); font-weight: 400; font-size: 1.15rem; }
+body #potisk-editor .potisk-tlacitko { border-radius: 2px; border-width: 1px; font-weight: 600; letter-spacing: .02em; }
+body #potisk-editor .potisk-tlacitko:hover { background: var(--d-pisek); }
+body #potisk-editor .potisk-tlacitko--hlavni { background: var(--d-inkoust); color: var(--d-papir); padding: 14px 32px; }
+body #potisk-editor .potisk-tlacitko--hlavni:hover { background: var(--d-hlina); }
+body #potisk-editor .potisk-baner { border-left: 2px solid var(--d-salvej); background: #EBEFEA; font-weight: 600; }
+body #potisk-editor .potisk-upozorneni { border-radius: 0; border-width: 1px; }
+body #potisk-editor .potisk-kvalita, body #potisk-editor .potisk-chyba { border-radius: 0; border-width: 1px; }
+body #potisk-editor .potisk-vstup, body #potisk-editor .potisk-text-vstup, body #potisk-editor .potisk-text-pismo,
+body #potisk-editor .potisk-uprava-text { border: 1px solid #CFC3B5; border-radius: 2px; }
+body #potisk-editor .potisk-barva--aktivni { outline-color: var(--d-inkoust); }
+body #potisk-editor input[type="radio"], body #potisk-editor input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--d-inkoust); flex: none; }
+body #potisk-editor .potisk-radek--volba input { margin-top: 3px; }
+body #potisk-editor .potisk-cena-celkem { font-family: var(--d-serif); font-size: 1.7rem; font-weight: 400; }
+body #potisk-editor .potisk-plocha { border-width: 1px; border-radius: 0; }
+
+/* --- Košík, pokladna, účet --- */
+.woocommerce-cart .wp-block-post-content > *, .woocommerce-checkout .wp-block-post-content > *,
+.woocommerce-account .wp-block-post-content > * { max-width: var(--wp--style--global--wide-size) !important; }
+.woocommerce-cart main, .woocommerce-checkout main, .woocommerce-account main { padding-top: clamp(32px, 5vw, 64px); padding-bottom: clamp(48px, 7vw, 96px); }
+.woocommerce table.shop_table { border: 0 !important; border-top: 1px solid var(--d-inkoust) !important; border-radius: 0 !important; background: transparent; border-collapse: collapse !important; }
+.woocommerce table.shop_table th { background: transparent; font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--d-kamen); }
+.woocommerce table.shop_table td, .woocommerce table.shop_table th { border: 0 !important; border-bottom: 1px solid var(--d-linka) !important; padding: 18px 12px 18px 0 !important; }
+.woocommerce table.shop_table td.product-name a { font-family: var(--d-serif); font-size: 1.1rem; text-decoration: none; color: var(--d-inkoust); }
+.woocommerce .cart_totals h2, .woocommerce-checkout h3, #order_review_heading { font-size: var(--wp--preset--font-size--x-large); font-weight: 400; }
+.woocommerce .cart_totals .order-total td, .woocommerce-checkout .order-total td { font-family: var(--d-serif); font-size: 1.35rem; }
+.woocommerce-checkout #payment { background: var(--d-bila) !important; border: 1px solid var(--d-linka); border-radius: 0 !important; }
+.woocommerce-checkout #payment div.payment_box { background: var(--d-papir) !important; border-radius: 0; }
+.woocommerce-checkout #payment div.payment_box::before { border-bottom-color: var(--d-papir) !important; }
+.woocommerce-checkout #place_order { width: 100%; font-size: 1.05rem !important; padding: 1.15rem 1.5rem !important; }
+.woocommerce-message, .woocommerce-info, .woocommerce-error, .wc-block-components-notice-banner {
+  border-radius: 0 !important; border: 0 !important; border-left: 2px solid var(--d-salvej) !important; background: var(--d-bila) !important;
+}
+.woocommerce-error { border-left-color: #A3261B !important; }
+.woocommerce-message::before, .woocommerce-info::before { color: var(--d-salvej) !important; }
+.woocommerce-MyAccount-navigation ul { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--d-inkoust); }
+.woocommerce-MyAccount-navigation li a { display: block; padding: 14px 0; text-decoration: none; color: var(--d-inkoust); border-bottom: 1px solid var(--d-linka); }
+.woocommerce-MyAccount-navigation li.is-active a { font-weight: 600; color: var(--d-hlina); }
+.potisk-vm { border: 1px solid var(--d-linka) !important; border-left: 2px solid var(--d-salvej) !important; border-radius: 0 !important; background: var(--d-bila); padding: 22px 24px !important; }
+.wc-block-mini-cart__drawer .wc-block-mini-cart__title { font-family: var(--d-serif); font-weight: 400; }
+/* Hlavička pokladny */
+.dilna-hlavicka-pokladna { position: relative; top: auto !important; }
+.dilna-zpet { margin: 0; font-size: .92rem; font-weight: 600; }
+.dilna-zpet a { text-decoration: none; }
+.woocommerce-checkout h3 { margin-top: 0; }
+
+/* --- Mobil --- */
+@media (max-width: 781px) {
+  .dilna-fakta { grid-template-columns: 1fr 1fr; row-gap: 18px; }
+  .dilna-fakta > div:nth-child(2) { border-right: 0; margin-right: 0; padding-right: 0; }
+  .dilna-pas-seznam { grid-template-columns: 1fr; }
+  .dilna-pas-seznam li { border-left: 0; padding-left: 0; border-top: 1px solid var(--d-linka); padding: 18px 0; }
+  .dilna-pas-seznam li:first-child { border-top: 0; }
+  .dilna-postup-hlava { position: static; }
+  .dilna-kroky li { grid-template-columns: 56px 1fr; gap: 14px; padding: 28px 0; }
+  .dilna-krok-cislo { font-size: 2rem; }
+  .dilna-hlavni-vyrobek { grid-template-columns: 1fr; }
+  .dilna-hero-obrazek { margin-top: 8px; }
+}
+@media (max-width: 600px) {
+  .dilna-hero-akce { gap: 22px !important; }
+  .dilna-hero-akce .wp-block-buttons, .dilna-hero-akce .wp-block-button, .dilna-hero-akce .wp-block-button__link { width: 100%; }
+  .woocommerce ul.products, .dilna-dalsi-vyrobky .woocommerce ul.products { gap: 28px 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+
+/* --- Stránka výrobku: obrázek vlevo, údaje vpravo (i bez vlastní fotky – ukáže se čistý hrnek) --- */
+body.potisk-bez-obrazku .wp-block-column:has(> .wp-block-woocommerce-product-image-gallery),
+body.potisk-bez-obrazku .wp-block-woocommerce-product-image-gallery, body.potisk-bez-obrazku .woocommerce-product-gallery { display: block !important; }
+.single-product main .wp-block-columns:has(.wp-block-woocommerce-product-image-gallery) { gap: clamp(32px, 6vw, 88px) !important; align-items: flex-start; }
+.single-product .wp-block-woocommerce-product-image-gallery img { background: var(--d-pisek); aspect-ratio: 1; object-fit: cover; width: 100%; }
+.single-product .woocommerce-product-gallery__trigger { display: none; }

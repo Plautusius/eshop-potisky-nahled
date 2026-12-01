@@ -1,0 +1,222 @@
+/* Potisk – editor fotohrnku. Vše pod #potisk-editor, mobile-first. */
+#potisk-editor {
+  --potisk-text: #1d2327;
+  --potisk-tlumeny: #50575e;
+  --potisk-cara: #8c8f94;
+  --potisk-podklad: #f6f7f7;
+  --potisk-akcent: #0b5cad;
+  --potisk-akcent-text: #ffffff;
+  --potisk-ok: #116329;
+  --potisk-ok-bg: #e6f4ea;
+  --potisk-varovani: #8a4b00;
+  --potisk-varovani-bg: #fff1dc;
+  --potisk-chyba: #a4151e;
+  --potisk-chyba-bg: #fdeaea;
+  box-sizing: border-box;
+  max-width: 100%;
+  color: var(--potisk-text);
+  font-size: 16px;
+  line-height: 1.5;
+}
+#potisk-editor *,
+#potisk-editor *::before,
+#potisk-editor *::after { box-sizing: border-box; }
+
+#potisk-editor .potisk-krok {
+  margin: 0 0 24px;
+  padding: 0;
+  min-width: 0;
+}
+#potisk-editor .potisk-nadpis { font-size: 1.25rem; margin: 0 0 12px; }
+#potisk-editor .potisk-pole { border: 0; margin: 0; padding: 0; min-width: 0; }
+#potisk-editor .potisk-skryte {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* --- volba rozvržení --- */
+#potisk-editor .potisk-karty { display: grid; grid-template-columns: 1fr; gap: 10px; }
+#potisk-editor .potisk-karta {
+  position: relative; display: flex; align-items: center; gap: 12px;
+  min-height: 64px; padding: 10px 12px; cursor: pointer;
+  border: 2px solid var(--potisk-cara); border-radius: 8px; background: #fff;
+}
+#potisk-editor .potisk-karta--aktivni { border-color: var(--potisk-akcent); background: #eef5fc; }
+#potisk-editor .potisk-karta:focus-within { outline: 3px solid var(--potisk-akcent); outline-offset: 2px; }
+#potisk-editor .potisk-karta input { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--potisk-akcent); }
+#potisk-editor .potisk-karta-obr { flex: none; width: 88px; }
+#potisk-editor .potisk-karta-obr svg { display: block; width: 100%; height: auto; }
+#potisk-editor .potisk-karta-nazev { font-weight: 600; }
+#potisk-editor .potisk-sch-plocha { fill: #dbe7f3; stroke: #3c5a78; stroke-width: 1.5; }
+#potisk-editor .potisk-sch-druha { fill: #f3e3d3; stroke: #7a5230; }
+#potisk-editor .potisk-sch-podklad { fill: #fff; stroke: #8c8f94; stroke-width: 1; stroke-dasharray: 3 2; }
+#potisk-editor .potisk-sch-ucho { fill: rgba(200, 40, 40, 0.35); }
+#potisk-editor .potisk-karta svg text { font-size: 12px; font-weight: 700; fill: #1d2327; }
+#potisk-editor .potisk-cena-radek { margin: 12px 0 0; font-weight: 600; }
+
+/* --- slot a nahrávání --- */
+#potisk-editor .potisk-slot {
+  margin: 0 0 20px; padding: 12px; border: 1px solid var(--potisk-cara); border-radius: 8px; background: var(--potisk-podklad);
+}
+#potisk-editor .potisk-slot--kopie { background: #fff; }
+#potisk-editor .potisk-slot-nazev { font-size: 1.05rem; margin: 0 0 8px; }
+#potisk-editor .potisk-napoveda { margin: 6px 0 0; color: var(--potisk-tlumeny); font-size: 0.9rem; }
+#potisk-editor .potisk-soubor {
+  position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none;
+}
+#potisk-editor .potisk-nahrani { position: relative; }
+#potisk-editor .potisk-soubor:focus + .potisk-tlacitko { outline: 3px solid var(--potisk-akcent); outline-offset: 2px; }
+#potisk-editor .potisk-prubeh { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+#potisk-editor .potisk-prubeh progress { flex: 1; height: 14px; min-width: 0; }
+
+/* --- tlačítka --- */
+#potisk-editor .potisk-tlacitko {
+  display: inline-flex; align-items: center; justify-content: center; text-align: center;
+  min-height: 44px; min-width: 44px; padding: 8px 16px; margin: 0;
+  font: inherit; font-weight: 600; line-height: 1.2; cursor: pointer;
+  color: var(--potisk-akcent); background: #fff; border: 2px solid var(--potisk-akcent); border-radius: 8px;
+  max-width: 100%; text-decoration: none;
+}
+#potisk-editor .potisk-tlacitko:hover { background: #eef5fc; }
+#potisk-editor .potisk-tlacitko:focus-visible { outline: 3px solid #1d2327; outline-offset: 2px; }
+#potisk-editor .potisk-tlacitko--hlavni {
+  width: 100%; color: var(--potisk-akcent-text); background: var(--potisk-akcent); font-size: 1.1rem; min-height: 52px;
+}
+#potisk-editor .potisk-tlacitko--hlavni:hover { background: #084a8c; }
+#potisk-editor .potisk-tlacitko[disabled] { opacity: 0.6; cursor: not-allowed; }
+#potisk-editor .potisk-tlacitko--ovladac { font-size: 1.3rem; padding: 4px 10px; }
+#potisk-editor .potisk-nahrani .potisk-tlacitko { margin-top: 4px; }
+
+/* --- editor výřezu --- */
+#potisk-editor .potisk-orez { margin-top: 12px; }
+#potisk-editor .potisk-plocha {
+  position: relative; width: min(100%, calc(60vh * var(--pomer, 2))); max-width: 100%; overflow: hidden;
+  background: #222; border: 2px solid var(--potisk-text); border-radius: 4px; user-select: none; -webkit-user-select: none;
+}
+#potisk-editor .potisk-plocha--aktivni { touch-action: none; cursor: grab; }
+/* kolečko myši zoomuje jen po kliknutí do plochy (nebo s Ctrl) */
+#potisk-editor .potisk-plocha--zamerena { outline: 3px solid var(--potisk-akcent); outline-offset: 2px; }
+#potisk-editor .potisk-tip { margin: 6px 0 0; font-size: 0.85rem; color: var(--potisk-tlumeny); }
+/* sbalené úpravy výřezu */
+#potisk-editor .potisk-uprava { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
+#potisk-editor .potisk-doporuceni { font-weight: 600; color: var(--potisk-varovani); }
+#potisk-editor .potisk-plocha--tahne { cursor: grabbing; }
+#potisk-editor .potisk-plocha:focus-visible { outline: 3px solid var(--potisk-akcent); outline-offset: 3px; }
+#potisk-editor .potisk-obr {
+  position: absolute; display: block; max-width: none; max-height: none; margin: 0; padding: 0;
+  pointer-events: none; -webkit-user-drag: none;
+}
+#potisk-editor .potisk-okraj {
+  position: absolute; pointer-events: none;
+  border: 2px dashed #fff; outline: 1px dashed #000; outline-offset: 0;
+}
+#potisk-editor .potisk-ucho {
+  position: absolute; top: 0; bottom: 0; pointer-events: none;
+  background: rgba(200, 40, 40, 0.38);
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+#potisk-editor .potisk-ucho--levy { left: 0; }
+#potisk-editor .potisk-ucho--pravy { right: 0; }
+#potisk-editor .potisk-ucho span {
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  font-size: 0.75rem; font-weight: 700; color: #fff; text-shadow: 0 0 3px #000, 0 0 3px #000; white-space: nowrap;
+}
+#potisk-editor .potisk-ovladani { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+#potisk-editor .potisk-skupina { display: flex; flex-wrap: wrap; gap: 6px; }
+#potisk-editor .potisk-skupina--siroka { flex: 1 1 100%; }
+#potisk-editor .potisk-legenda { margin: 8px 0 0; font-size: 0.85rem; color: var(--potisk-tlumeny); }
+
+/* --- kvalita --- */
+#potisk-editor .potisk-kvalita {
+  margin: 10px 0 0; padding: 8px 10px; border-radius: 6px; border: 2px solid transparent; font-size: 0.95rem;
+}
+#potisk-editor .potisk-kvalita--dobra { color: var(--potisk-ok); background: var(--potisk-ok-bg); border-color: var(--potisk-ok); }
+#potisk-editor .potisk-kvalita--nizsi { color: var(--potisk-varovani); background: var(--potisk-varovani-bg); border-color: var(--potisk-varovani); }
+#potisk-editor .potisk-kvalita--nizka { color: var(--potisk-chyba); background: var(--potisk-chyba-bg); border-color: var(--potisk-chyba); }
+
+/* --- chyby --- */
+#potisk-editor .potisk-chyba {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  margin: 10px 0 0; padding: 8px 10px; border-radius: 6px; font-weight: 600;
+  color: var(--potisk-chyba); background: var(--potisk-chyba-bg); border: 2px solid var(--potisk-chyba);
+}
+#potisk-editor .potisk-chyba--kosik:empty { display: none; }
+
+/* --- dokončení --- */
+#potisk-editor .potisk-radek { display: flex; align-items: flex-start; gap: 12px; margin: 0 0 14px; }
+#potisk-editor .potisk-radek input[type='checkbox'] { flex: none; width: 24px; height: 24px; margin: 10px 0 0; accent-color: var(--potisk-akcent); }
+#potisk-editor .potisk-radek label { padding: 8px 0; flex: 1; min-width: 0; }
+#potisk-editor .potisk-radek--mnozstvi { align-items: center; }
+#potisk-editor .potisk-radek--mnozstvi label { flex: none; padding: 0; }
+#potisk-editor .potisk-vstup {
+  width: 90px; min-height: 44px; padding: 6px 10px; font: inherit; border: 2px solid var(--potisk-cara); border-radius: 6px;
+}
+#potisk-editor input:focus-visible { outline: 3px solid var(--potisk-akcent); outline-offset: 2px; }
+#potisk-editor .potisk-cena-celkem { font-size: 1.2rem; margin: 0 0 12px; }
+
+@media (min-width: 640px) {
+  #potisk-editor .potisk-karty { grid-template-columns: repeat(3, 1fr); }
+  #potisk-editor .potisk-karta { flex-direction: column; text-align: center; padding: 14px 10px; }
+  #potisk-editor .potisk-karta input { position: absolute; top: 10px; left: 10px; }
+  #potisk-editor .potisk-karta-obr { width: 120px; }
+  #potisk-editor .potisk-skupina--siroka { flex: 0 1 auto; }
+  #potisk-editor .potisk-tlacitko--hlavni { width: auto; min-width: 280px; }
+}
+/* PC: strany A a B vedle sebe jako na hrnku, nadpis a ostatní přes celou šířku */
+@media (min-width: 960px) {
+  #potisk-editor .potisk-krok:has(> .potisk-slot + .potisk-slot) {
+    display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; align-items: start;
+  }
+  #potisk-editor .potisk-krok:has(> .potisk-slot + .potisk-slot) > :not(.potisk-slot) { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #potisk-editor .potisk-karta { transition: border-color 0.15s, background 0.15s; }
+}
+
+/* --- stránka produktu: editor v plné šířce obsahu, bez prázdné galerie --- */
+body.potisk-produkt #potisk-editor { width: 100%; max-width: none; margin: 24px 0; }
+body.potisk-bez-obrazku .wp-block-woocommerce-product-image-gallery,
+body.potisk-bez-obrazku .woocommerce-product-gallery,
+body.potisk-bez-obrazku .wp-block-column:has(> .wp-block-woocommerce-product-image-gallery) { display: none; }
+body.potisk-bez-obrazku div.product div.summary { float: none; width: 100%; }
+
+/* --- placená úprava fotky --- */
+#potisk-editor .potisk-radek--volba { align-items: flex-start; margin: 8px 0; }
+#potisk-editor .potisk-radek--volba input { margin-top: 4px; }
+#potisk-editor .potisk-uprava-popis { display: block; }
+#potisk-editor .potisk-uprava-otazka { display: block; font-weight: 600; margin: 12px 0 4px; }
+#potisk-editor .potisk-uprava-text { width: 100%; max-width: 640px; min-height: 96px; box-sizing: border-box; padding: 10px; font: inherit; }
+#potisk-editor .potisk-uprava-pocet { color: #50575e; }
+#potisk-editor .potisk-upozorneni {
+  margin: 8px 0; padding: 10px 14px; max-width: 640px; border: 2px solid #b26200; border-radius: 6px; background: #fff4e0; color: #1d2327; font-weight: 600;
+}
+
+#potisk-editor .potisk-baner { margin: 0 0 16px; padding: 12px 16px; border-left: 5px solid #2271b1; background: #eef5fb; font-weight: 700; }
+
+/* --- text na hrnku --- */
+#potisk-editor .potisk-text-blok { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--potisk-cara); }
+#potisk-editor .potisk-text-nadpis { font-size: 1rem; margin: 0 0 8px; }
+#potisk-editor .potisk-text-radek { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 10px; }
+#potisk-editor .potisk-text-radek label { flex: 0 0 100%; font-weight: 600; }
+#potisk-editor .potisk-text-vstup { width: min(100%, 22em); }
+#potisk-editor .potisk-text-pismo { width: min(100%, 22em); font-size: 1.1rem; }
+#potisk-editor .potisk-text-pocet { color: var(--potisk-tlumeny); font-size: 0.9rem; }
+#potisk-editor .potisk-text-ukazka { margin: 0 0 10px; font-size: 1.4rem; line-height: 1.3; }
+#potisk-editor .potisk-text-barvy,
+#potisk-editor .potisk-text-pozice { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; }
+#potisk-editor .potisk-text-barvy legend,
+#potisk-editor .potisk-text-pozice legend { flex: 0 0 100%; padding: 0; font-weight: 600; }
+#potisk-editor .potisk-barva {
+  width: 44px; height: 44px; padding: 0; border: 2px solid #8c8f94; border-radius: 50%; cursor: pointer;
+}
+#potisk-editor .potisk-barva--aktivni { outline: 3px solid var(--potisk-akcent); outline-offset: 2px; border-color: #1d2327; }
+#potisk-editor .potisk-barva:focus-visible { outline: 3px solid #1d2327; outline-offset: 3px; }
+#potisk-editor .potisk-text-volba { display: inline-flex; align-items: center; gap: 6px; margin-right: 12px; }
+#potisk-editor .potisk-text-volba input { width: 22px; height: 22px; accent-color: var(--potisk-akcent); }
+#potisk-editor .potisk-text-volba label { padding: 10px 0; }
+#potisk-editor .potisk-text-platno { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#potisk-editor .potisk-plocha--text { background: #fff; }
+#potisk-editor .potisk-text-chyba:empty { display: none; }
+#potisk-editor .potisk-text-fig { margin: 12px 0 0; }
+#potisk-editor .potisk-text-fig figcaption { font-weight: 600; margin: 0 0 4px; }
+#potisk-editor .potisk-text-presny { display: block; width: min(100%, 420px); height: auto; border: 2px solid var(--potisk-text); border-radius: 4px; }
+#potisk-editor .potisk-odebrat { margin-top: 10px; }
